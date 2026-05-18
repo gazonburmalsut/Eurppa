@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+
+# Runtime storage (Railway Volume)
+persist/
+
+# Env
+.env
+.env.local
+bot.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Storage data (writable at runtime)
+# Keep default seed but ignore runtime edits if desired:
+# Neiro Studio Bot/data/storage.json
+*.log
+
+# Browser/installer noise sometimes left behind by Chromium-based
+# tooling (Genspark Browser etc.) when launched in this directory.

@@ -1,0 +1,1372 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Путеводитель по стилям — DG Neiro Studio</title>
+        <meta
+            name="description"
+            content="Подробное описание всех 18 стилей и сервисов DG Neiro Studio: что будет на готовом фото, кому подходит и какие фото прислать."
+        />
+        <meta name="robots" content="index, follow" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+        <link rel="stylesheet" href="styles.css" />
+        <!-- Twemoji 15.1.0 (jdecked fork, CC-BY 4.0) — same flat-SVG emoji renderer as index.html. Inline parse on DOM ready because this page has no main.js. -->
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+        <script
+            defer
+            src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            // Parse once DOM and Twemoji are both ready. The CDN script has defer
+            // so it runs after HTMLparsing but before DOMContentLoaded — by the time
+            // this handler fires window.twemoji is available.
+            document.addEventListener("DOMContentLoaded", function () {
+                if (window.twemoji) {
+                    window.twemoji.parse(document.body, {
+                        folder: "svg",
+                        ext: ".svg",
+                        base: "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/",
+                    });
+                }
+            });
+        </script>
+        <style>
+            .sg-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+                gap: 20px;
+                margin-top: 32px;
+            }
+            .sg-card {
+                background: var(--c-surface);
+                border: 1px solid var(--c-border);
+                border-radius: var(--r-lg);
+                padding: 26px 24px;
+                position: relative;
+                transition:
+                    border-color var(--trans),
+                    box-shadow var(--trans);
+            }
+            .sg-card:hover {
+                border-color: var(--c-orange);
+                box-shadow: var(--shadow-glow);
+            }
+            .sg-card.is-popular {
+                border: 1px solid transparent;
+                background:
+                    linear-gradient(var(--c-surface), var(--c-surface))
+                        padding-box,
+                    linear-gradient(135deg, #f0a030, #c8922a 55%, #8a5a12)
+                        border-box;
+                box-shadow: 0 0 24px rgba(240, 160, 48, 0.1);
+            }
+            .sg-card.is-new {
+                border: 1px solid transparent;
+                background:
+                    linear-gradient(var(--c-surface), var(--c-surface))
+                        padding-box,
+                    linear-gradient(135deg, #5b8dee, #8a60c8 55%, #4a3a8a)
+                        border-box;
+                box-shadow: 0 0 20px rgba(90, 130, 230, 0.08);
+            }
+            .sg-badge {
+                display: inline-block;
+                padding: 2px 10px;
+                border-radius: 100px;
+                font-size: 0.6rem;
+                font-weight: 700;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                margin-bottom: 12px;
+            }
+            .sg-badge--popular {
+                background: rgba(240, 160, 48, 0.15);
+                color: #f0a030;
+                border: 1px solid rgba(240, 160, 48, 0.3);
+            }
+            .sg-badge--new {
+                background: rgba(90, 140, 230, 0.15);
+                color: #8ab0f0;
+                border: 1px solid rgba(90, 140, 230, 0.3);
+            }
+            .sg-badge--service {
+                background: rgba(232, 99, 26, 0.12);
+                color: var(--c-amber);
+                border: 1px solid rgba(232, 99, 26, 0.28);
+            }
+            .sg-icon {
+                font-size: 2.4rem;
+                margin-bottom: 12px;
+                display: block;
+                line-height: 1;
+            }
+            .sg-icon svg {
+                display: block;
+                width: 52px;
+                height: 52px;
+                color: var(--c-text, #c9c9c9);
+            }
+            .sg-name {
+                font-family: var(--font-serif);
+                font-size: 1.35rem;
+                font-weight: 600;
+                color: var(--c-text);
+                margin-bottom: 8px;
+                letter-spacing: -0.01em;
+            }
+            .sg-result {
+                font-size: 0.88rem;
+                color: var(--c-text);
+                line-height: 1.65;
+                margin-bottom: 14px;
+                opacity: 0.9;
+            }
+            .sg-meta {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                margin-top: 14px;
+                padding-top: 14px;
+                border-top: 1px solid var(--c-border);
+            }
+            .sg-meta-row {
+                display: flex;
+                gap: 8px;
+                align-items: flex-start;
+                font-size: 0.8rem;
+                line-height: 1.5;
+                color: var(--c-muted);
+            }
+            .sg-meta-label {
+                flex-shrink: 0;
+                font-weight: 600;
+                color: var(--c-amber);
+                min-width: 64px;
+            }
+            .sg-cta-wrap {
+                text-align: center;
+                margin-top: 48px;
+                padding-top: 36px;
+                border-top: 1px solid var(--c-border);
+            }
+            .sg-cta-wrap p {
+                color: var(--c-muted);
+                font-size: 0.92rem;
+                margin-bottom: 18px;
+            }
+            @media (max-width: 600px) {
+                .sg-grid {
+                    grid-template-columns: 1fr;
+                    gap: 14px;
+                }
+                .sg-card {
+                    padding: 20px 18px;
+                }
+                .sg-name {
+                    font-size: 1.15rem;
+                }
+            }
+        </style>
+    </head>
+    <body class="legal-page">
+        <header class="legal-topbar">
+            <div class="container legal-topbar-inner">
+                <a
+                    href="index.html"
+                    class="nav-logo"
+                    aria-label="Вернуться на главную"
+                >
+                    <span class="logo-dg">DG</span>
+                    <span class="logo-byline"
+                        >Neiro
+                        <span class="logo-byline-soft">Studio</span></span
+                    >
+                </a>
+                <a href="index.html" class="legal-back-link">← На главную</a>
+            </div>
+        </header>
+
+        <main class="legal-main">
+            <div class="container legal-container" style="max-width: 1100px">
+                <p class="legal-eyebrow">Путеводитель</p>
+                <h1 class="legal-title">
+                    18 стилей и сервисов — что и как выглядит
+                </h1>
+                <p class="legal-meta">
+                    Подробное описание каждого стиля: что будет на готовом фото,
+                    для кого это, и какие исходники лучше прислать.
+                </p>
+
+                <div class="sg-grid">
+                    <!-- Old Money -->
+                    <div class="sg-card is-popular">
+                        <span class="sg-badge sg-badge--popular"
+                            >✨ популярный</span
+                        >
+                        <span class="sg-icon"
+                            ><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5.5 7.4 L8.5 5.6 L11 8.6 L13 8.6 L15.5 5.6 L18.5 7.4 L17.8 20.4 Q17.7 21.4 16.7 21.4 L7.3 21.4 Q6.3 21.4 6.2 20.4 Z" fill="#d6b889"/>
+                                <path d="M12 9 L13 8.6 L15.5 5.6 L18.5 7.4 L17.8 20.4 Q17.7 21.4 16.7 21.4 L12 21.4 Z" fill="#b89868" opacity="0.42"/>
+                                <path d="M8.5 5.6 L11 8.6 L9.3 9.9 Z" fill="#fffaf0"/>
+                                <path d="M15.5 5.6 L13 8.6 L14.7 9.9 Z" fill="#fffaf0"/>
+                                <path d="M11 8.6 L12 11.2 L13 8.6 Z" fill="#8a7a5f"/>
+                                <line x1="12" y1="11.2" x2="12" y2="15.6" stroke="#8a7a5f" stroke-width="0.42" stroke-linecap="round"/>
+                                <circle cx="12" cy="13.4" r="0.55" fill="#fffaf0"/>
+                                <path d="M7.2 14.4 Q9 15.6 10.6 14.4 M13.4 14.4 Q15 15.6 16.8 14.4 M7 17.1 Q9 18.3 10.6 17.1 M13.4 17.1 Q15 18.3 17 17.1 M7 19.6 Q9 20.6 10.6 19.6 M13.4 19.6 Q15 20.6 17 19.6" stroke="#a99068" stroke-width="0.45" fill="none" stroke-linecap="round" opacity="0.78"/>
+                                <path d="M5.5 7.4 L8.5 5.6 L11 8.6 L13 8.6 L15.5 5.6 L18.5 7.4 L17.8 20.4 Q17.7 21.4 16.7 21.4 L7.3 21.4 Q6.3 21.4 6.2 20.4 Z" fill="none" stroke="#8a7a5f" stroke-width="0.4" stroke-linejoin="round" opacity="0.55"/></svg
+                        ></span>
+                        <div class="sg-name">Old Money</div>
+                        <p class="sg-result">
+                            Портрет в духе старой аристократии: бежевые и
+                            кремовые тона, твидовый жакет или пальто, мягкий
+                            рассеянный дневной свет — как будто снято в
+                            библиотеке дорогого загородного особняка.
+                        </p>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Атмосфера</span
+                                ><span
+                                    >Спокойная роскошь, интеллигентность,
+                                    тишина</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Тем, кто хочет элегантное, неброское,
+                                    «дорогое» фото без блеска и
+                                    экстравагантности</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    >Чёткое фото лица, желательно нейтральная
+                                    или светлая одежда</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LinkedIn Pro -->
+                    <div class="sg-card is-popular">
+                        <span class="sg-badge sg-badge--popular"
+                            >✨ популярный</span
+                        >
+                        <span class="sg-icon"
+                            ><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M9.5 6 V5 Q9.5 3.6 10.8 3.6 H13.2 Q14.5 3.6 14.5 5 V6" stroke="#8a8f99" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                                <rect x="3" y="6.6" width="18" height="13" rx="1.6" fill="#2f4a6f"/>
+                                <rect x="3" y="6.6" width="18" height="2.8" rx="1.6" fill="#3a5a87"/>
+                                <line x1="3.6" y1="9.3" x2="20.4" y2="9.3" stroke="#1d3553" stroke-width="0.45"/>
+                                <rect x="10.4" y="11.4" width="3.2" height="2.4" rx="0.4" fill="#d8a948"/>
+                                <rect x="11.3" y="12.3" width="1.4" height="0.7" rx="0.2" fill="#5a3a14"/>
+                                <rect x="3" y="6.6" width="18" height="13" rx="1.6" fill="none" stroke="#4a6f9f" stroke-width="0.35" opacity="0.6"/></svg
+                        ></span>
+                        <div class="sg-name">LinkedIn Pro</div>
+                        <p class="sg-result">
+                            Деловой headshot для профиля LinkedIn, резюме или
+                            визитки: нейтральный светлый фон, аккуратный образ,
+                            уверенный взгляд прямо в камеру. Готовое фото
+                            выглядит как профессиональная корпоративная съёмка.
+                        </p>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Атмосфера</span
+                                ><span
+                                    >Профессионализм, уверенность,
+                                    собранность</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Специалистам, предпринимателям, всем, кто
+                                    обновляет профиль или резюме</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    >Чёткое фото лица, деловая одежда (пиджак,
+                                    рубашка, блузка) — плюс</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cinematic Film -->
+                    <div class="sg-card is-popular">
+                        <span class="sg-badge sg-badge--popular"
+                            >✨ популярный</span
+                        >
+                        <span class="sg-icon"
+                            ><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2.6 4.6 L20.6 8.2 L20 11.2 L2 7.6 Z" fill="#1a1a1a"/>
+                                <path d="M4.6 5.05 L3.8 7.45 L6.4 7.97 L7.2 5.55 Z" fill="#fefdfb"/>
+                                <path d="M9.4 5.95 L8.6 8.36 L11.2 8.88 L12 6.45 Z" fill="#fefdfb"/>
+                                <path d="M14.2 6.85 L13.4 9.27 L16 9.79 L16.8 7.35 Z" fill="#fefdfb"/>
+                                <rect x="2.6" y="10.2" width="18.8" height="10.2" rx="1" fill="#1a1a1a"/>
+                                <rect x="2.6" y="10.2" width="18.8" height="1.4" fill="#e89e35"/>
+                                <path d="M5 14 H12 M5 16.6 H10 M14 14 H19 M14 16.6 H17.6" stroke="#666" stroke-width="0.55" stroke-linecap="round" opacity="0.85"/>
+                                <rect x="2.6" y="10.2" width="18.8" height="10.2" rx="1" fill="none" stroke="#3a3a3a" stroke-width="0.4"/></svg
+                        ></span>
+                        <div class="sg-name">Cinematic Film</div>
+                        <p class="sg-result">
+                            Кадр как из дорогого кино: тёплый свет, мягкий
+                            расфокус, лёгкое плёночное зерно и спокойная
+                            подача. Самый универсальный «красивый» стиль —
+                            подходит почти под любой образ.
+                        </p>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Атмосфера</span
+                                ><span
+                                    >Кинематографичность, драма, тёплая
+                                    ностальгия, история внутри кадра</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Всем, кто хочет «самое красивое фото в
+                                    жизни» — самый универсальный вариант из
+                                    каталога</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    >1–3 чётких портрета, любой фон — нейросеть
+                                    создаст сцену сама</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Beauty Cover -->
+                    <div class="sg-card">
+                        <span class="sg-icon"
+                            ><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 9.4 L19 9.4 L12 3.6 Z" fill="#f5c4cf"/>
+                                <path d="M5 9.4 L19 9.4 L12 21.6 Z" fill="#e8a3b3"/>
+                                <path d="M5 9.4 L8.6 3.6 L15.4 3.6 L19 9.4 M8.6 3.6 L12 9.4 L15.4 3.6 M5 9.4 L12 21.6 L19 9.4 M9.3 9.4 L12 21.6 M14.7 9.4 L12 21.6" stroke="#fce7eb" stroke-width="0.5" fill="none" stroke-linejoin="round" opacity="0.9"/>
+                                <path d="M7.4 5 L8.6 6.4" stroke="#ffffff" stroke-width="0.85" stroke-linecap="round" opacity="0.95"/>
+                                <path d="M5 9.4 L8.6 3.6 L15.4 3.6 L19 9.4 L12 21.6 Z" fill="none" stroke="#d4778c" stroke-width="0.45" stroke-linejoin="round" opacity="0.6"/></svg
+                        ></span>
+                        <div class="sg-name">Beauty Cover</div>
+                        <p class="sg-result">
+                            Глянцевый beauty-кадр: идеальная кожа с мягкой
+                            ретушью, ровный студийный свет, нейтральный фон.
+                            Результат выглядит как снимок для рекламы косметики
+                            или обложки журнала — всё внимание на лицо.
+                        </p>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Атмосфера</span
+                                ><span
+                                    >Чистота, совершенство, женственность,
+                                    глянец</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Тем, кто хочет идеальное фото для соцсетей,
+                                    аватарки или портфолио</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    >Портрет с хорошим светом; дневной свет у
+                                    окна — идеально</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vintage Dinner -->
+                    <div class="sg-card">
+                        <span class="sg-icon"
+                            ><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 7.6 C9.6 5.4 10.5 2.8 12 1.4 C13.5 2.8 14.4 5.4 12 7.6 Z" fill="#f59330"/>
+                                <path d="M12 6.7 C10.7 5.4 11.2 3.5 12 2.5 C12.8 3.5 13.3 5.4 12 6.7 Z" fill="#fde08a"/>
+                                <path d="M12 5.8 C11.3 5.1 11.55 4.1 12 3.5 C12.45 4.1 12.7 5.1 12 5.8 Z" fill="#ffffff" opacity="0.8"/>
+                                <line x1="12" y1="9" x2="12" y2="7.6" stroke="#3a2a14" stroke-width="0.6" stroke-linecap="round"/>
+                                <rect x="9.6" y="9" width="4.8" height="10.6" rx="0.6" fill="#f0e3c8"/>
+                                <path d="M14.4 11 Q15.2 14.2 14.4 16 L14.4 11.6 Z" fill="#e0cfa2"/>
+                                <path d="M9.6 9 H14.4" stroke="#d4c2a0" stroke-width="0.45"/>
+                                <path d="M7.3 19.6 H16.7 L15.4 21.8 H8.6 Z" fill="#6f1f24"/>
+                                <line x1="7.6" y1="19.95" x2="16.4" y2="19.95" stroke="#a8444a" stroke-width="0.35" opacity="0.8"/>
+                                <rect x="9.6" y="9" width="4.8" height="10.6" rx="0.6" fill="none" stroke="#a89578" stroke-width="0.35"/></svg
+                        ></span>
+                        <div class="sg-name">Vintage Dinner</div>
+                        <p class="sg-result">
+                            Романтичный вечер в духе старого Голливуда 40–50-х:
+                            тёплый свет свечей, бархатное платье или пиджак,
+                            жемчуг, деревянный стол и бокал вина. Мягкий тёплый
+                            огонёк на лице создаёт кинематографичный
+                            ретро-образ.
+                        </p>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Атмосфера</span
+                                ><span
+                                    >Ностальгия, романтика, ретро, тепло
+                                    свечей</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Тем, кто любит ретро-эстетику, романтичные
+                                    образы, вечернее настроение</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    >Портрет с лицом крупно; нарядная одежда —
+                                    плюс, но необязательно</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Night Glam -->
+                    <div class="sg-card is-new">
+                        <span class="sg-badge sg-badge--new">✦ новый</span>
+                        <span class="sg-icon"
+                            ><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M15 3.4 A8.6 8.6 0 1 0 20.6 12.8 A6.7 6.7 0 0 1 15 3.4 Z" fill="#e4dafe"/>
+                                <path d="M15 3.4 A8.6 8.6 0 1 0 20.6 12.8 A6.7 6.7 0 0 1 15 3.4 Z" fill="none" stroke="#bca8f0" stroke-width="0.4"/>
+                                <circle cx="12.4" cy="8.4" r="0.65" fill="#ffffff" opacity="0.55"/>
+                                <circle cx="14" cy="11" r="0.4" fill="#ffffff" opacity="0.45"/>
+                                <path d="M5 5 L5.55 6.55 L7.1 7.1 L5.55 7.65 L5 9.2 L4.45 7.65 L2.9 7.1 L4.45 6.55 Z" fill="#fbbf24"/>
+                                <path d="M4.6 17.4 L5.05 18.55 L6.2 19 L5.05 19.45 L4.6 20.6 L4.15 19.45 L3 19 L4.15 18.55 Z" fill="#f472b6"/>
+                                <path d="M19 18.4 L19.36 19.35 L20.3 19.7 L19.36 20.05 L19 21 L18.64 20.05 L17.7 19.7 L18.64 19.35 Z" fill="#fbbf24"/></svg
+                        ></span>
+                        <div class="sg-name">Night Glam</div>
+                        <p class="sg-result">
+                            Эффектный ночной образ: блестящий вечерний наряд,
+                            ночной город с огнями, свет фар и ощущение гламурной
+                            вечеринки. Готовое фото — это кадр с красной дорожки
+                            или с обложки вечернего издания.
+                        </p>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Атмосфера</span
+                                ><span
+                                    >Гламур, праздник, ночная жизнь, блеск</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Тем, кто хочет эффектное фото для особого
+                                    случая или соцсетей</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    >Чёткий портрет; можно в нарядной одежде или
+                                    обычной — AI преобразит</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- B&W Editorial -->
+                    <div class="sg-card">
+                        <span class="sg-icon"
+                            ><svg
+                                viewBox="0 0 24 24"
+                                width="40"
+                                height="40"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M12 5.5 C10.5 3 7 2.5 5 5 C2.5 8 4 12 6.5 14.5 C8.5 16.5 12 20 12 20 Z"
+                                    fill="#fafafa"
+                                />
+                                <path
+                                    d="M12 5.5 C13.5 3 17 2.5 19 5 C21.5 8 20 12 17.5 14.5 C15.5 16.5 12 20 12 20 Z"
+                                    fill="#0d0d0d"
+                                />
+                                <path
+                                    d="M12 5.5 C10.5 3 7 2.5 5 5 C2.5 8 4 12 6.5 14.5 C8.5 16.5 12 20 12 20 C12 20 15.5 16.5 17.5 14.5 C20 12 21.5 8 19 5 C17 2.5 13.5 3 12 5.5 Z"
+                                    fill="none"
+                                    stroke="#d4d4d4"
+                                    stroke-width="0.9"
+                                    stroke-linejoin="round"
+                                />
+                                <line
+                                    x1="12"
+                                    y1="5.5"
+                                    x2="12"
+                                    y2="20"
+                                    stroke="#d4d4d4"
+                                    stroke-width="0.5"
+                                    opacity="0.55"
+                                /></svg
+                        ></span>
+                        <div class="sg-name">B&amp;W Editorial</div>
+                        <p class="sg-result">
+                            Строгий чёрно-белый портрет в стиле журнального
+                            editorial: жёсткий контраст света и тени, чёткие
+                            линии — никакого цвета, только форма и настроение.
+                            Выглядит как снимок для Vogue или модного лукбука.
+                        </p>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Атмосфера</span
+                                ><span>Строгость, стиль, арт, минимализм</span>
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Тем, кто любит классику, ценит сильные
+                                    образы, хочет художественное фото</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    >Чёткий портрет с хорошим контрастом;
+                                    дневной свет из окна работает отлично</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Street Style -->
+                    <div class="sg-card">
+                        <span class="sg-icon"
+                            ><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="16.6" cy="8.6" r="3" fill="#f0a050" opacity="0.9"/>
+                                <rect x="3" y="11" width="4.2" height="9" fill="#3a3a45"/>
+                                <rect x="7.2" y="8" width="3.8" height="12" fill="#525560"/>
+                                <rect x="11" y="5" width="3.6" height="15" fill="#3a3a45"/>
+                                <rect x="14.6" y="10" width="3.3" height="10" fill="#525560"/>
+                                <rect x="17.9" y="12.4" width="3.1" height="7.6" fill="#3a3a45"/>
+                                <rect x="11.6" y="7" width="0.85" height="1.1" fill="#f0c97a"/>
+                                <rect x="13.2" y="7" width="0.85" height="1.1" fill="#f0c97a"/>
+                                <rect x="11.6" y="10" width="0.85" height="1.1" fill="#f0c97a"/>
+                                <rect x="13.2" y="10" width="0.85" height="1.1" fill="#f0c97a"/>
+                                <rect x="11.6" y="13" width="0.85" height="1.1" fill="#f0c97a" opacity="0.7"/>
+                                <rect x="13.2" y="13" width="0.85" height="1.1" fill="#f0c97a" opacity="0.7"/>
+                                <rect x="15.3" y="12" width="0.7" height="0.9" fill="#f0c97a" opacity="0.85"/>
+                                <rect x="16.4" y="14" width="0.7" height="0.9" fill="#f0c97a" opacity="0.7"/>
+                                <rect x="2" y="20" width="20" height="1.4" fill="#1f1f25"/>
+                                <path d="M5.4 14 V20 M3.7 13 H7.1" stroke="#9aa" stroke-width="0.55" stroke-linecap="round"/>
+                                <circle cx="5.4" cy="13" r="0.65" fill="#fbbf24"/></svg
+                        ></span>
+                        <div class="sg-name">Street Style</div>
+                        <p class="sg-result">
+                            Уличная фотография в духе модного блога: тренч,
+                            куртка или стильный образ на городском фоне, кофе в
+                            руке, расслабленная поза. Кадр выглядит
+                            непринуждённо и стильно — как из инстаграма
+                            топ-блогера.
+                        </p>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Атмосфера</span
+                                ><span
+                                    >Городской шик, лёгкость, современность,
+                                    стиль</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Тем, кто ведёт соцсети, любит
+                                    street-fashion, хочет живое городское
+                                    фото</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    >Портрет или фото в полный рост; любой фон —
+                                    AI сделает город</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Soft Selfie (was K-Portrait) -->
+                    <div class="sg-card">
+                        <span class="sg-icon"
+                            ><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5.5 11 Q5.5 4.6 11.5 4 Q18.4 4.4 18.9 10.5 Q19.8 14.5 18 17.6 Q17 19.8 16 20.6 L13.5 20.6 L13.5 16.4 L7 16.4 Q5.5 14 5.5 11 Z" fill="#d4a394"/>
+                                <path d="M7.5 12 Q7.5 7.2 12 6.6 Q16.5 7.2 16.5 12 Q16.5 14.4 15.6 16.1 Q14.5 17.7 13.4 18.1 L13.4 20.4 L10.8 20.4 L10.8 17.5 Q8.3 16.1 7.5 12 Z" fill="#fde7ed"/>
+                                <ellipse cx="14.3" cy="14" rx="1.4" ry="1.1" fill="#f7b9c6" opacity="0.85"/>
+                                <ellipse cx="13.6" cy="11.2" rx="0.5" ry="0.7" fill="#5c3a3f"/>
+                                <circle cx="13.75" cy="10.95" r="0.16" fill="#ffffff"/>
+                                <path d="M12.7 9.9 Q13.7 9.45 14.5 9.9" stroke="#a36a5c" stroke-width="0.55" fill="none" stroke-linecap="round"/>
+                                <path d="M13.6 14.6 Q14.5 15.1 15.3 14.5" stroke="#d4778c" stroke-width="0.75" fill="none" stroke-linecap="round"/>
+                                <ellipse cx="12.6" cy="12.4" rx="0.7" ry="0.35" fill="#ffffff" opacity="0.55"/>
+                                <path d="M17.6 6.4 L17.9 7.3 L18.8 7.6 L17.9 7.9 L17.6 8.8 L17.3 7.9 L16.4 7.6 L17.3 7.3 Z" fill="#fbbf24"/>
+                                <path d="M4 9.4 L4.18 10 L4.78 10.2 L4.18 10.4 L4 11 L3.82 10.4 L3.22 10.2 L3.82 10 Z" fill="#f472b6"/>
+                                <path d="M19.4 15.4 L19.6 16 L20.2 16.2 L19.6 16.4 L19.4 17 L19.2 16.4 L18.6 16.2 L19.2 16 Z" fill="#fbbf24" opacity="0.9"/></svg
+                        ></span>
+                        <div class="sg-name">Soft Selfie</div>
+                        <p class="sg-result">
+                            Нежный soft-selfie-портрет: сияющая glass-skin,
+                            пастельные тона и ровный студийный свет. Результат —
+                            как кадр K-beauty рекламы: мягкий свет, чистая кожа,
+                            естественная красота без излишней обработки.
+                        </p>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Атмосфера</span
+                                ><span
+                                    >Нежность, чистота, K-beauty, пастель</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Тем, кто хочет нежное, чистое фото для
+                                    соцсетей, аватарки или подарка себе</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    >Портрет с хорошим светом; светлая одежда —
+                                    плюс, но необязательно</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Café Aesthetic -->
+                    <div class="sg-card">
+                        <span class="sg-icon"
+                            ><svg
+                                viewBox="0 0 24 24"
+                                width="40"
+                                height="40"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M9 4 Q10 2.5 9 1"
+                                    stroke="#e8a86b"
+                                    stroke-width="1.4"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    opacity="0.85"
+                                />
+                                <path
+                                    d="M13 4 Q14 2.5 13 1"
+                                    stroke="#e8a86b"
+                                    stroke-width="1.4"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                />
+                                <path
+                                    d="M5 8 H17 L16 19 Q15.5 21 13.5 21 H8.5 Q6.5 21 6 19 Z"
+                                    fill="#d99565"
+                                />
+                                <path
+                                    d="M17 10 Q20.5 10.5 20.5 13.5 Q20.5 16.5 17 17"
+                                    stroke="#d99565"
+                                    stroke-width="1.6"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                />
+                                <ellipse
+                                    cx="11"
+                                    cy="8"
+                                    rx="6.2"
+                                    ry="1.2"
+                                    fill="#fef3e2"
+                                />
+                                <path
+                                    d="M11 6.5 C9.8 5.4 8.4 6.6 9.4 7.6 C10.2 8.4 11 8.8 11 8.8 C11 8.8 11.8 8.4 12.6 7.6 C13.6 6.6 12.2 5.4 11 6.5 Z"
+                                    fill="#d99565"
+                                    opacity="0.7"
+                                /></svg
+                        ></span>
+                        <div class="sg-name">Café Aesthetic</div>
+                        <p class="sg-result">
+                            Стильный портрет в кафе: латте с пенкой, тёплый
+                            оконный свет, минималистичный интерьер и
+                            атмосфера неспешного утра. Получится живой
+                            будничный кадр — спокойный и тёплый.
+                        </p>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Атмосфера</span
+                                ><span
+                                    >Стиль, уют, кафе, неспешное утро</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Тем, кто хочет живой будничный кадр в
+                                    эстетике современного кафе</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    >Портрет с лицом крупно; нейтральный свитер
+                                    или пальто в плюс</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Riviera Summer -->
+                    <div class="sg-card">
+                        <span class="sg-icon"
+                            ><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="17.2" cy="6.6" r="3.2" fill="#f0c454"/>
+                                <path d="M17.2 1.7 V3.3 M12.4 6.6 H14 M20.4 6.6 H22 M14 3.5 L15 4.4 M20.4 3.5 L19.4 4.4 M14 9.7 L15 8.8 M20.4 9.7 L19.4 8.8" stroke="#f0c454" stroke-width="0.75" stroke-linecap="round"/>
+                                <path d="M4 9.8 Q6.4 4 11 6.2" stroke="#3a8a4a" stroke-width="0.95" fill="none" stroke-linecap="round"/>
+                                <path d="M7 6.6 L6.5 8.2 M8.6 6 L8.4 7.6 M10 5.7 L10.2 7.1 M5.5 8.2 L5 9.7" stroke="#5fa05a" stroke-width="0.75" stroke-linecap="round"/>
+                                <path d="M1 14 Q5 12 9 14 T17 14 T23 14" stroke="#3aa7c9" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+                                <path d="M1 17 Q5 15 9 17 T17 17 T23 17" stroke="#2e8aab" stroke-width="1.55" fill="none" stroke-linecap="round" opacity="0.95"/>
+                                <path d="M1 20 Q5 18.4 9 20 T17 20 T23 20" stroke="#1f6886" stroke-width="1.45" fill="none" stroke-linecap="round" opacity="0.9"/></svg
+                        ></span>
+                        <div class="sg-name">Riviera Summer</div>
+                        <p class="sg-result">
+                            Летний день на средиземноморском побережье: льняное
+                            платье или рубашка, соломенная шляпа, яркое солнце и
+                            бирюзовое море. Как будто ты в Ницце, Которе или на
+                            итальянском курорте — лёгко, солнечно и стильно.
+                        </p>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Атмосфера</span
+                                ><span
+                                    >Лето, солнце, море, Средиземноморье,
+                                    беззаботность</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Тем, кто хочет летнее фото или атмосферу
+                                    отпуска без поездки</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    >Чёткий портрет; светлая лёгкая одежда
+                                    отлично дополнит образ</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Spring Bloom -->
+                    <div class="sg-card">
+                        <span class="sg-icon"
+                            ><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 20.5 Q9 16.2 13 11 Q17 6 21 3" stroke="#6b3e1f" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+                                <path d="M8 17.3 L8.9 18.2 M14 11 L13.4 12 M17 7 L17.5 7.7" stroke="#6b3e1f" stroke-width="0.7" stroke-linecap="round"/>
+                                <g>
+                                    <circle cx="15.6" cy="4.5" r="1.4" fill="#fdb6c1"/>
+                                    <circle cx="18.4" cy="4.5" r="1.4" fill="#fdb6c1"/>
+                                    <circle cx="16" cy="6.6" r="1.4" fill="#fdb6c1"/>
+                                    <circle cx="18" cy="6.6" r="1.4" fill="#fdb6c1"/>
+                                    <circle cx="17" cy="3.4" r="1.4" fill="#fdb6c1"/>
+                                    <circle cx="17" cy="5" r="0.9" fill="#fce7eb"/>
+                                    <circle cx="17" cy="5" r="0.32" fill="#e85684"/>
+                                </g>
+                                <g>
+                                    <circle cx="10" cy="11.5" r="1" fill="#fdc7d0"/>
+                                    <circle cx="12" cy="11.5" r="1" fill="#fdc7d0"/>
+                                    <circle cx="10.3" cy="13.2" r="1" fill="#fdc7d0"/>
+                                    <circle cx="11.7" cy="13.2" r="1" fill="#fdc7d0"/>
+                                    <circle cx="11" cy="10.8" r="1" fill="#fdc7d0"/>
+                                    <circle cx="11" cy="12" r="0.55" fill="#fce7eb"/>
+                                </g>
+                                <g>
+                                    <circle cx="5.2" cy="18" r="0.75" fill="#fdd5dc"/>
+                                    <circle cx="6.8" cy="18" r="0.75" fill="#fdd5dc"/>
+                                    <circle cx="5.5" cy="19.2" r="0.75" fill="#fdd5dc"/>
+                                    <circle cx="6.5" cy="19.2" r="0.75" fill="#fdd5dc"/>
+                                    <circle cx="6" cy="17.3" r="0.75" fill="#fdd5dc"/>
+                                    <circle cx="6" cy="18.3" r="0.42" fill="#fce7eb"/>
+                                </g>
+                                <ellipse cx="20" cy="15" rx="0.7" ry="0.38" fill="#fdb6c1" transform="rotate(45 20 15)"/></svg
+                        ></span>
+                        <div class="sg-name">Spring Bloom</div>
+                        <p class="sg-result">
+                            Весенний уличный портрет: белое пальто или лёгкий
+                            жакет, ветка мимозы или сакуры, мягкое утреннее
+                            солнце на пастельной городской улице. Чистый,
+                            свежий, радостный кадр — как первый день весны.
+                        </p>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Атмосфера</span
+                                ><span
+                                    >Свежесть, весна, пастель, воздушность</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Тем, кто хочет нежное весеннее фото для
+                                    инстаграма или подарка близким</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    >Портрет с хорошим светом; светлая одежда
+                                    добавит воздушности</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bouquet Portrait -->
+                    <div class="sg-card is-new">
+                        <span class="sg-badge sg-badge--new">✦ новый</span>
+                        <span class="sg-icon"
+                            ><svg
+                                viewBox="0 0 24 24"
+                                width="40"
+                                height="40"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M6.5 13 Q12 15.5 17.5 13 L15.5 22 H8.5 Z"
+                                    fill="#e6d3b3"
+                                />
+                                <path
+                                    d="M9.5 18 H14.5"
+                                    stroke="#8a7a5f"
+                                    stroke-width="0.5"
+                                    fill="none"
+                                />
+                                <path
+                                    d="M8 13 L10 8 M12 13 L12 7 M16 13 L14 8"
+                                    stroke="#5fa05a"
+                                    stroke-width="1.4"
+                                    stroke-linecap="round"
+                                    fill="none"
+                                />
+                                <ellipse
+                                    cx="9"
+                                    cy="11"
+                                    rx="1.5"
+                                    ry="0.8"
+                                    fill="#5fa05a"
+                                    transform="rotate(-30 9 11)"
+                                />
+                                <ellipse
+                                    cx="15"
+                                    cy="11"
+                                    rx="1.5"
+                                    ry="0.8"
+                                    fill="#5fa05a"
+                                    transform="rotate(30 15 11)"
+                                />
+                                <circle
+                                    cx="7.5"
+                                    cy="6"
+                                    r="2.8"
+                                    fill="#f4a4ad"
+                                />
+                                <circle
+                                    cx="16.5"
+                                    cy="6"
+                                    r="2.8"
+                                    fill="#f4a4ad"
+                                />
+                                <circle cx="12" cy="4" r="3.2" fill="#e8527a" />
+                                <circle cx="12" cy="4" r="1" fill="#fce7eb" />
+                                <circle
+                                    cx="7.5"
+                                    cy="6"
+                                    r="0.8"
+                                    fill="#fce7eb"
+                                    opacity="0.7"
+                                />
+                                <circle
+                                    cx="16.5"
+                                    cy="6"
+                                    r="0.8"
+                                    fill="#fce7eb"
+                                    opacity="0.7"
+                                /></svg
+                        ></span>
+                        <div class="sg-name">Bouquet Portrait</div>
+                        <p class="sg-result">
+                            Нежное студийное фото с большим букетом цветов в
+                            руках: романтичное белое платье или блузка, мягкий
+                            естественный свет, флористическая атмосфера.
+                            Результат — как профессиональная съёмка для свадьбы
+                            или флориста.
+                        </p>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Атмосфера</span
+                                ><span
+                                    >Романтика, нежность, цветы,
+                                    женственность</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Тем, кто хочет нежное романтичное фото —
+                                    подарок себе или близкому</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    >Портрет с лицом крупно; светлая одежда
+                                    идеальна для этого стиля</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dream Studio -->
+                    <div class="sg-card is-new">
+                        <span class="sg-badge sg-badge--new">✦ новый</span>
+                        <span class="sg-icon"
+                            ><svg
+                                viewBox="0 0 24 24"
+                                width="40"
+                                height="40"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M12 2 L13.6 10.4 L22 12 L13.6 13.6 L12 22 L10.4 13.6 L2 12 L10.4 10.4 Z"
+                                    fill="#d18ffc"
+                                />
+                                <path
+                                    d="M19 4 L19.6 6.4 L22 7 L19.6 7.6 L19 10 L18.4 7.6 L16 7 L18.4 6.4 Z"
+                                    fill="#fbbf24"
+                                />
+                                <path
+                                    d="M5 16 L5.4 17.6 L7 18 L5.4 18.4 L5 20 L4.6 18.4 L3 18 L4.6 17.6 Z"
+                                    fill="#f472b6"
+                                /></svg
+                        ></span>
+                        <div class="sg-name">Dream Studio</div>
+                        <p class="sg-result">
+                            Арт-кадр студийной съёмки с магической атмосферой:
+                            развевающаяся лёгкая ткань, парящие капли воды,
+                            яркий драматичный контровый луч. Выглядит как
+                            кадр из фэнтезийного фильма или артбука.
+                        </p>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Атмосфера</span
+                                ><span
+                                    >Магия, драма, арт, фантазия,
+                                    кинематограф</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Тем, кто хочет нечто необычное,
+                                    художественное — выделиться из толпы</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    >Портрет с лицом; нейтральный или тёмный фон
+                                    — лучший вариант</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Russia Day 12 June -->
+                    <div class="sg-card is-holiday" data-holiday-theme="russia">
+                        <span class="sg-icon"
+                            ><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M9 11 L3.8 17.2 L5.8 18.6 L11 13 Z" fill="#0039a6"/>
+                                <path d="M9 11 L3.8 17.2 L4.5 17.7 L9.7 11.5 Z" fill="#ffffff" opacity="0.55"/>
+                                <path d="M15 11 L20.2 17.2 L18.2 18.6 L13 13 Z" fill="#d52b1e"/>
+                                <path d="M15 11 L20.2 17.2 L19.5 17.7 L14.3 11.5 Z" fill="#ffffff" opacity="0.45"/>
+                                <path d="M12 11.4 Q5.6 8.2 7 5 Q9 3 12 6.4 Z" fill="#f5f5f5"/>
+                                <path d="M12 11.4 Q5.6 8.2 7 5 Q9 3 12 6.4 Z" fill="none" stroke="#bcbcbc" stroke-width="0.45" stroke-linejoin="round"/>
+                                <path d="M12 11.4 Q18.4 8.2 17 5 Q15 3 12 6.4 Z" fill="#0039a6"/>
+                                <ellipse cx="12" cy="9.6" rx="2.5" ry="2.1" fill="#d52b1e"/>
+                                <ellipse cx="11.4" cy="8.85" rx="0.75" ry="0.5" fill="#ffffff" opacity="0.5"/></svg
+                        ></span>
+                        <div class="sg-name">12 июня · День России</div>
+                        <p class="sg-result">
+                            Праздничный летний портрет ко Дню России. AI
+                            подбирает лёгкий нарядный летний образ — белое или
+                            светло-голубое платье, льняная блуза с юбкой, или
+                            мужская белая рубашка с аккуратными брюками — и
+                            помещает в выбранную сцену с дискретным акцентом
+                            триколора (узкая лента бело-сине-красного на груди
+                            или букет полевых цветов в трёх цветах: ромашки,
+                            васильки, маки). Без военной формы, без
+                            государственных символов кроме самого триколора как
+                            сдержанного акцента.
+                        </p>
+                        <div class="sg-scenario-grid">
+                            <div class="sg-scenario-item">
+                                <span class="ssi-icon">🎀</span
+                                ><span class="ssi-name">Триколор-открытка</span>
+                            </div>
+                            <div class="sg-scenario-item">
+                                <span class="ssi-icon">🇷🇺</span
+                                ><span class="ssi-name"
+                                    >Красная площадь летом</span
+                                >
+                            </div>
+                            <div class="sg-scenario-item">
+                                <span class="ssi-icon">🌆</span
+                                ><span class="ssi-name">Воробьёвы горы</span>
+                            </div>
+                            <div class="sg-scenario-item">
+                                <span class="ssi-icon">🌅</span
+                                ><span class="ssi-name"
+                                    >Москва-река на закате</span
+                                >
+                            </div>
+                            <div class="sg-scenario-item">
+                                <span class="ssi-icon">🌳</span
+                                ><span class="ssi-name">В летнем парке</span>
+                            </div>
+                            <div class="sg-scenario-item">
+                                <span class="ssi-icon">🌉</span
+                                ><span class="ssi-name">Питер · Нева</span>
+                            </div>
+                        </div>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Атмосфера</span
+                                ><span
+                                    >Лето, лёгкость, праздник, надежда, нарядное
+                                    настроение, мягкий триколор-акцент</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Тем, кто хочет стильный летний кадр ко Дню
+                                    России — в подарок семье или в личную
+                                    ленту</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    >Чёткое фото лица крупно, дневной свет, без
+                                    очков — AI подберёт нарядный летний
+                                    образ</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Совет</span
+                                ><span
+                                    >Сценарий «Триколор-открытка» поддерживает
+                                    выбор: лента-триколор на груди или букет
+                                    полевых цветов</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Family photosets -->
+                    <div class="sg-card is-holiday" data-holiday-theme="family">
+                        <span class="sg-icon"
+                            ><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="15.4" y="5.4" width="2.2" height="4" fill="#8d3f24"/>
+                                <rect x="15" y="5.2" width="3" height="0.8" fill="#6d2f1a"/>
+                                <path d="M2.6 12.6 L12 3.6 L21.4 12.6 L19.4 12.6 L12 5.6 L4.6 12.6 Z" fill="#c25d36"/>
+                                <rect x="4.6" y="11.6" width="14.8" height="9.2" fill="#f0c290"/>
+                                <rect x="10.5" y="14.6" width="3" height="6.2" rx="0.3" fill="#7a3d20"/>
+                                <circle cx="12.9" cy="17.7" r="0.3" fill="#fbbf24"/>
+                                <path d="M7.5 14 C7 13.2 6 13.1 5.6 13.8 C5.2 14.5 5.7 15.3 6.2 15.8 C6.7 16.3 7.5 16.9 7.5 16.9 C7.5 16.9 8.3 16.3 8.8 15.8 C9.3 15.3 9.8 14.5 9.4 13.8 C9 13.1 8 13.2 7.5 14 Z" fill="#ffb84d"/>
+                                <rect x="14.6" y="13.6" width="3.2" height="3.2" rx="0.3" fill="#ffb84d"/>
+                                <line x1="16.2" y1="13.6" x2="16.2" y2="16.8" stroke="#c25d36" stroke-width="0.4"/>
+                                <line x1="14.6" y1="15.2" x2="17.8" y2="15.2" stroke="#c25d36" stroke-width="0.4"/>
+                                <rect x="4.6" y="20.4" width="14.8" height="0.6" fill="#8d3f24"/></svg
+                        ></span>
+                        <div class="sg-name">Семейные фотосеты</div>
+                        <p class="sg-result">
+                            Семейный фотосет на 2–5 человек. AI собирает всех
+                            твоих близких в выбранную сцену с сохранением
+                            каждого лица отдельно — без смешения и без подмены.
+                            Особенность: модель явно держит каждого человека как
+                            отдельного индивида (не блендит лица, не подставляет
+                            одно лицо на другое тело, сохраняет относительный
+                            возраст и пол каждого). Подходит для пары, родителей
+                            с детьми, братьев и сестёр, бабушек-дедушек с
+                            внуками.
+                        </p>
+                        <div class="sg-scenario-grid">
+                            <div class="sg-scenario-item">
+                                <span class="ssi-icon">🪟</span
+                                ><span class="ssi-name">Дома у окна</span>
+                            </div>
+                            <div class="sg-scenario-item">
+                                <span class="ssi-icon">🔥</span
+                                ><span class="ssi-name">У камина</span>
+                            </div>
+                            <div class="sg-scenario-item">
+                                <span class="ssi-icon">�</span
+                                ><span class="ssi-name">Цветущий парк</span>
+                            </div>
+                            <div class="sg-scenario-item">
+                                <span class="ssi-icon">🏡</span
+                                ><span class="ssi-name">Лето на даче</span>
+                            </div>
+                            <div class="sg-scenario-item">
+                                <span class="ssi-icon">📸</span
+                                ><span class="ssi-name">Студия на белом</span>
+                            </div>
+                            <div class="sg-scenario-item">
+                                <span class="ssi-icon">🥂</span
+                                ><span class="ssi-name">Праздничный стол</span>
+                            </div>
+                        </div>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Атмосфера</span
+                                ><span
+                                    >Тёплая, домашняя, family-album, лёгкий
+                                    гламур не нужен — главное связь между
+                                    людьми</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Семьям, парам, родителям с детьми,
+                                    бабушкам-дедушкам с внуками — на годовщину,
+                                    юбилей или просто в подарок</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    ><b
+                                        >Отдельный кадр на каждого члена
+                                        семьи</b
+                                    >
+                                    — лицо крупно, дневной свет, без очков. AI
+                                    узнает каждое лицо и поместит всех в
+                                    выбранную сцену. От 2 до 6 фото.</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Совет</span
+                                ><span
+                                    >Сценарий «Праздничный стол» поддерживает
+                                    выбор: Новый Год (ёлка, гирлянда) или День
+                                    рождения (торт, пастельная гирлянда)</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Funny / cinema / memes -->
+                    <div class="sg-card is-new">
+                        <span class="sg-badge sg-badge--new">✦ новый</span>
+                        <span class="sg-icon"
+                            ><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9" fill="#fbbf24"/>
+                                <path d="M12 3 A9 9 0 0 1 21 12 A9 9 0 0 1 12 21 Z" fill="#000000" opacity="0.07"/>
+                                <path d="M6.5 10.5 Q8.5 9 10.5 10.5" stroke="#3a2a14" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                                <ellipse cx="15.2" cy="10.5" rx="1.1" ry="1.4" fill="#3a2a14"/>
+                                <circle cx="15.5" cy="10.05" r="0.32" fill="#ffffff"/>
+                                <path d="M7.5 13.6 Q12 19.2 16.5 13.6 Z" fill="#3a2a14"/>
+                                <path d="M10.6 16.4 Q12 18.5 13.4 16.4 Q13.4 17.5 12 17.8 Q10.6 17.5 10.6 16.4 Z" fill="#f06292"/>
+                                <path d="M5.5 14.4 Q4.7 14.7 4.4 15.4" stroke="#3aa0ff" stroke-width="0.85" fill="none" stroke-linecap="round" opacity="0.85"/>
+                                <path d="M20.5 5 L21 6.6 L22.6 7.1 L21 7.6 L20.5 9.2 L20 7.6 L18.4 7.1 L20 6.6 Z" fill="#f472b6"/>
+                                <circle cx="12" cy="12" r="9" fill="none" stroke="#fde08a" stroke-width="0.45" opacity="0.7"/></svg
+                        ></span>
+                        <div class="sg-name">Кино, мемы и приколы</div>
+                        <p class="sg-result">
+                            Лёгкий смешной фотосет на 3 сценария — без кринжа
+                            и косплея. AI собирает образ под выбранную сцену
+                            из мемов или кино, лицо и стиль остаются твоими.
+                            Готовый кадр выглядит дорого, не дёшево, и его не
+                            стыдно постить в ленту.
+                        </p>
+                        <div class="sg-scenario-grid">
+                            <div class="sg-scenario-item">
+                                <span class="ssi-icon">💼</span
+                                ><span class="ssi-name">Гений офиса 2006</span>
+                            </div>
+                            <div class="sg-scenario-item">
+                                <span class="ssi-icon">💥</span
+                                ><span class="ssi-name">Уходит от взрыва</span>
+                            </div>
+                            <div class="sg-scenario-item">
+                                <span class="ssi-icon">🎞️</span
+                                ><span class="ssi-name"
+                                    >Белый · Синий · Красный</span
+                                >
+                            </div>
+                        </div>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Атмосфера</span
+                                ><span
+                                    >Лёгкая ирония, кинематограф, главный
+                                    герой кадра — но без кринжа и без
+                                    костюмов</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Тем, кому надоели одинаковые beauty-фото
+                                    и хочется аватарку, которую заметят в
+                                    ленте</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    >1–3 чётких портрета, лицо крупно, дневной
+                                    свет, без жёстких фильтров</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Совет</span
+                                ><span
+                                    >Если есть конкретная мемная сцена в
+                                    голове — допиши её в пожеланиях, AI
+                                    подхватит идею</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Retouch & Clean -->
+                    <div class="sg-card">
+                        <span class="sg-badge sg-badge--service"
+                            >🪄 сервис</span
+                        >
+                        <span class="sg-icon"
+                            ><svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19 4 L8 18.5" stroke="#a17042" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M18.4 4.6 L8.6 18" stroke="#d8a868" stroke-width="0.75" stroke-linecap="round" opacity="0.85"/>
+                                <path d="M19.6 2.6 L20.65 5.95 L24 7 L20.65 8.05 L19.6 11.4 L18.55 8.05 L15.2 7 L18.55 5.95 Z" fill="#fbbf24"/>
+                                <path d="M19.6 4 L20.1 5.65 L21.75 6.15 L20.1 6.65 L19.6 8.3 L19.1 6.65 L17.45 6.15 L19.1 5.65 Z" fill="#fde08a"/>
+                                <path d="M6 19.6 L6.4 20.55 L7.35 20.95 L6.4 21.35 L6 22.3 L5.6 21.35 L4.65 20.95 L5.6 20.55 Z" fill="#e89e35"/>
+                                <path d="M14 13 L14.32 13.8 L15.12 14.12 L14.32 14.44 L14 15.24 L13.68 14.44 L12.88 14.12 L13.68 13.8 Z" fill="#ffd870"/></svg
+                        ></span>
+                        <div class="sg-name">Retouch &amp; Clean</div>
+                        <p class="sg-result">
+                            Это не стиль съёмки, а сервис: AI убирает с твоего
+                            готового фото всё лишнее — посторонних людей,
+                            ненужные предметы, дефекты кожи, мусор на фоне,
+                            надписи или объекты. Ты получаешь то же фото, только
+                            чистое.
+                        </p>
+                        <div class="sg-meta">
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Что умеет</span
+                                ><span
+                                    >Убирать людей/объекты с фона, чистить кожу,
+                                    стирать надписи и логотипы, вычищать
+                                    кадр</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Кому</span
+                                ><span
+                                    >Тем, у кого есть хорошее фото, но мешают
+                                    детали — бывший, прохожий, мусорка</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Примеры</span
+                                ><span
+                                    >«Убрать бывшего справа» · «Почистить лоб и
+                                    подбородок» · «Снять водяной знак TikTok» ·
+                                    «Убрать пальму из-за головы»</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Фото</span
+                                ><span
+                                    >Одно исходное фото — держи оригинал в
+                                    хорошем качестве и без жёстких
+                                    фильтров</span
+                                >
+                            </div>
+                            <div class="sg-meta-row">
+                                <span class="sg-meta-label">Важно!</span
+                                ><span
+                                    >В поле «пожелания»
+                                    <strong>обязательно</strong> опиши, что
+                                    именно нужно убрать — без этого AI не поймёт
+                                    задачу</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- /sg-grid -->
+
+                <div class="sg-cta-wrap">
+                    <p>
+                        Выбрал стиль? Загрузи своё фото прямо сейчас — результат
+                        за пару минут.
+                    </p>
+                    <div
+                        style="
+                            display: flex;
+                            gap: 12px;
+                            justify-content: center;
+                            flex-wrap: wrap;
+                        "
+                    >
+                        <a
+                            href="index.html#styles"
+                            class="btn btn--primary btn--large"
+                            >Начать съёмку 📸</a
+                        >
+                        <a
+                            href="https://t.me/neiro_whodg_bot"
+                            class="btn btn--ghost btn--large"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            <svg
+                                width="18"
+                                height="18"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                            >
+                                <path
+                                    d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.012 9.479c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.875.742z"
+                                />
+                            </svg>
+                            Telegram бот
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>
