@@ -182,7 +182,7 @@ const STYLES_LIST = [
   },
   {
     code: "k_portrait",
-    icon: "🤳",
+    icon: "🪞",
     name: "Soft Selfie",
     desc: "Нежный портрет с сияющей кожей и мягким пастельным светом.",
   },
@@ -233,6 +233,7 @@ const STYLES_LIST = [
     icon: "😂",
     name: "Кино, мемы и приколы",
     desc: "Смешной фотосет в кино-эстетике без косплея — 3 сценария на выбор.",
+    comingSoon: true,
   },
   {
     code: "retouch_clean",
@@ -2243,6 +2244,8 @@ function _restoreChatHistory() {
     // because they're attribute-based, not addEventListener-based.
     const opts = document.getElementById("chatOptions");
     if (opts && data.optsHtml) opts.innerHTML = data.optsHtml;
+    window.applyTwemoji?.(msgs);
+    if (opts) window.applyTwemoji?.(opts);
     if (data.state) {
       Object.assign(chatState, data.state);
       chatState.photos = [];
@@ -2316,6 +2319,9 @@ function buildStylesGrid() {
       if (HOLIDAY_STYLE_CODES.has(s.code)) cls = "is-holiday";
       else if (POPULAR_STYLE_CODES.has(s.code)) cls = "popular";
       else if (NEW_STYLE_CODES.has(s.code)) cls = "is-new";
+      if (s.comingSoon) {
+        return `<button class="chat-style-pill ${cls} coming-soon" data-style="${s.code}" onclick="onStylePick('${s.code}')">${s.icon} ${s.name} <span class="soon-badge">скоро</span></button>`;
+      }
       return `<button class="chat-style-pill ${cls}" data-style="${s.code}" onclick="onStylePick('${s.code}')">${s.icon} ${s.name}</button>`;
     }).join("") +
     "</div>"
@@ -2489,6 +2495,18 @@ window.onStylePick = function (code) {
   hideOpts();
   const style = STYLES_LIST.find((s) => s.code === code);
   if (!style) return;
+  if (style.comingSoon) {
+    addMsg("user", `${style.icon} ${style.name}`);
+    addMsg(
+      "bot",
+      `🚧 <strong>${style.icon} ${style.name}</strong><br>` +
+        `<em>Этот раздел скоро появится — мы уже работаем над ним! Пока выбери другой стиль 👇</em>`,
+    );
+    setOpts([
+      { l: "← Другой стиль", action: "showStyles()", back: true },
+    ]);
+    return;
+  }
   chatState.style = style;
   chatState.styleDesc = style.desc;
   chatState.wishesRequired = SERVICE_STYLE_CODES.has(code);

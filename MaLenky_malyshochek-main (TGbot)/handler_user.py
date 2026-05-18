@@ -197,6 +197,9 @@ def main_menu_keyboard() -> InlineKeyboardMarkup:
     )
 
 
+COMING_SOON_STYLES: set[str] = {"funny_set"}
+
+
 async def styles_keyboard() -> InlineKeyboardMarkup:
     rows: list[list[InlineKeyboardButton]] = []
     pair: list[InlineKeyboardButton] = []
@@ -207,6 +210,8 @@ async def styles_keyboard() -> InlineKeyboardMarkup:
             if hasattr(style, "emoji") and style.emoji
             else style.title
         )
+        if style.code in COMING_SOON_STYLES:
+            label += " ⛏️"
         pair.append(
             InlineKeyboardButton(text=label, callback_data=f"style:{style.code}")
         )
@@ -1752,6 +1757,13 @@ async def select_style(callback: CallbackQuery, state: FSMContext) -> None:
     style = await get_style_by_code(style_code)
     if not style:
         await callback.answer("Стиль не найден", show_alert=True)
+        return
+
+    if style.code in COMING_SOON_STYLES:
+        await callback.answer(
+            "🚧 Этот раздел скоро появится — мы уже работаем над ним!",
+            show_alert=True,
+        )
         return
 
     # Holiday styles: show the sub-scenario picker instead of going straight

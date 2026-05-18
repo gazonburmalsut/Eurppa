@@ -351,7 +351,7 @@ STYLE_CARDS: tuple[StyleCard, ...] = (
     StyleCard(
         code="k_portrait",
         title="Soft Selfie",
-        emoji="\U0001f933",
+        emoji="\U0001fa9e",
         short_description="Soft Selfie: сияющая кожа, мягкий свет, пастельные тона.",
         detail_description="Нежный soft-selfie-портрет: сияющая glass-skin, мягкие пастели и ровный студийный свет — лучшая версия твоего кадра.",
         prompt_seed=_seed(
