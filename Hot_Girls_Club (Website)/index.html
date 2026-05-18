@@ -1,0 +1,1787 @@
+﻿<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+        />
+        <title>DG Neiro Studio — AI-фотостудия Darya Gioeva</title>
+        <meta
+            name="description"
+            content="DG Neiro Studio — твоя личная фотостудия. Загружаешь фото — получаешь портрет в нужном стиле за несколько минут. От 99 ₽ кадр."
+        />
+        <meta
+            name="keywords"
+            content="AI-фотограф, нейросеть фото, DG Neiro Studio, Neiro by DG, Darya Gioeva, AI portrait"
+        />
+        <meta name="theme-color" content="#e8631a" />
+        <meta
+            property="og:title"
+            content="DG Neiro Studio — твоя AI-фотостудия"
+        />
+        <meta
+            property="og:description"
+            content="Загрузи фото — получи кадр для аватарки, резюме, ленты или подарка. От 99 ₽ кадр."
+        />
+        <meta property="og:type" content="website" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+        <link rel="stylesheet" href="styles.css" />
+        <!-- Twemoji 15.1.0 (jdecked fork, CC-BY 4.0) — render emoji as Twitter-style flat SVG so we don't depend on each OS's native emoji font (Apple Color / Segoe UI / Noto). main.js parses on DOM ready and re-parses dynamic chat content. -->
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+        <script
+            defer
+            src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js"
+            crossorigin="anonymous"
+        ></script>
+    </head>
+    <body>
+        <!-- Liquid-DG SVG filter (lava-lamp inside letters) -->
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+            <defs>
+                <filter id="goo">
+                    <feGaussianBlur
+                        in="SourceGraphic"
+                        stdDeviation="8"
+                        result="blur"
+                    />
+                    <feColorMatrix
+                        in="blur"
+                        mode="matrix"
+                        values="1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 0 0 18 -7"
+                        result="goo"
+                    />
+                    <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+                </filter>
+                <linearGradient
+                    id="dgLavaGrad"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                >
+                    <stop offset="0%" stop-color="#ffb347" />
+                    <stop offset="45%" stop-color="#e8631a" />
+                    <stop offset="100%" stop-color="#c04010" />
+                </linearGradient>
+            </defs>
+        </svg>
+
+        <!-- HERO-ONLY rain canvas (kept, subtle) -->
+        <canvas id="rainCanvas" aria-hidden="true"></canvas>
+
+        <!-- Floating ambient blobs (subtle, on styles + faq) -->
+        <div class="ambient-blobs" aria-hidden="true">
+            <span class="blob blob--1"></span>
+            <span class="blob blob--2"></span>
+            <span class="blob blob--3"></span>
+        </div>
+
+        <!-- ═══════════════════════ HERO ═══════════════════════ -->
+        <section class="hero" id="hero">
+            <!-- Calm ambient snow layer — bounded to hero, pauses when scrolled past -->
+            <canvas id="snowCanvas" aria-hidden="true"></canvas>
+            <nav class="nav" id="siteNav">
+                <a href="#hero" class="nav-logo" aria-label="DG Neiro Studio">
+                    <span class="logo-dg">DG</span
+                    ><span class="logo-spring" aria-hidden="true">🌸</span>
+                    <span class="logo-byline"
+                        >Neiro
+                        <span class="logo-byline-soft">Studio</span></span
+                    >
+                </a>
+                <div class="nav-links" id="navLinks">
+                    <a href="#styles">Стили</a>
+                    <a href="#packages">Тарифы</a>
+                    <a href="#samples">Примеры</a>
+                    <a href="#faq">FAQ</a>
+                    <a
+                        href="#"
+                        class="nav-cta"
+                        onclick="
+                            event.preventDefault();
+                            openChat();
+                        "
+                        >Начать съёмку</a
+                    >
+                </div>
+                <button class="burger" id="navBurger" aria-label="menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+
+            <div class="hero-body reveal">
+                <p class="hero-pretitle">✨ Твоя личная фотостудия</p>
+
+                <h1 class="hero-title">
+                    <span
+                        class="hero-dg-liquid"
+                        aria-label="DG"
+                        title="Darya Gioeva · Neiro Studio"
+                    >
+                        <!-- SVG liquid letters -->
+                        <svg
+                            viewBox="0 0 340 170"
+                            width="100%"
+                            preserveAspectRatio="xMidYMid meet"
+                            role="img"
+                        >
+                            <defs>
+                                <clipPath id="dgClip">
+                                    <text
+                                        x="50%"
+                                        y="130"
+                                        text-anchor="middle"
+                                        font-family="Cormorant Garamond, Georgia, serif"
+                                        font-size="170"
+                                        font-weight="700"
+                                        letter-spacing="4"
+                                    >
+                                        DG
+                                    </text>
+                                </clipPath>
+                            </defs>
+                            <g clip-path="url(#dgClip)">
+                                <rect
+                                    width="100%"
+                                    height="100%"
+                                    fill="url(#dgLavaGrad)"
+                                />
+                                <g filter="url(#goo)" class="lava-g">
+                                    <circle
+                                        class="lava lava-a"
+                                        cx="70"
+                                        cy="150"
+                                        r="34"
+                                        fill="#ffd27a"
+                                    />
+                                    <circle
+                                        class="lava lava-b"
+                                        cx="170"
+                                        cy="160"
+                                        r="42"
+                                        fill="#ff8a3a"
+                                    />
+                                    <circle
+                                        class="lava lava-c"
+                                        cx="260"
+                                        cy="155"
+                                        r="30"
+                                        fill="#ffae5c"
+                                    />
+                                    <circle
+                                        class="lava lava-d"
+                                        cx="110"
+                                        cy="170"
+                                        r="26"
+                                        fill="#ffc16b"
+                                    />
+                                    <circle
+                                        class="lava lava-e"
+                                        cx="220"
+                                        cy="175"
+                                        r="36"
+                                        fill="#ff9548"
+                                    />
+                                </g>
+                            </g>
+                            <!-- Stroke outline on top for legibility -->
+                            <text
+                                x="50%"
+                                y="130"
+                                text-anchor="middle"
+                                font-family="Cormorant Garamond, Georgia, serif"
+                                font-size="170"
+                                font-weight="700"
+                                letter-spacing="4"
+                                fill="none"
+                                stroke="rgba(255,210,150,.25)"
+                                stroke-width="1"
+                            >
+                                DG
+                            </text>
+                        </svg>
+                    </span>
+                    <span class="hero-subtitle-inline"
+                        >Neiro
+                        <span class="hero-subtitle-soft">Studio</span></span
+                    >
+                </h1>
+
+                <p class="hero-initials-decode">портреты · by Darya Gioeva</p>
+
+                <p class="hero-sub">
+                    Загрузи фото — получи портрет в нужном стиле. Результат за
+                    несколько минут.<br />
+                    Не понравится — переделаем.
+                </p>
+
+                <div class="hero-actions">
+                    <button
+                        class="btn btn--primary hero-cta-btn"
+                        id="heroCta"
+                        onclick="openChat()"
+                    >
+                        Начать съёмку 📸
+                    </button>
+                    <a
+                        href="https://t.me/neiro_whodg_bot"
+                        class="btn btn--ghost"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                        >
+                            <path
+                                d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.012 9.479c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.875.742z"
+                            />
+                        </svg>
+                        Telegram бот
+                    </a>
+                </div>
+
+                <!-- Hint arrow — shown briefly below CTA to draw attention -->
+                <div class="hero-cta-hint" id="heroCtaArrow" aria-hidden="true">
+                    <span class="hero-cta-hint__arrow">↑</span>
+                    <span class="hero-cta-hint__text"
+                        >Нажми — от 99 ₽ за кадр ✨</span
+                    >
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-num">16</span
+                        ><span class="stat-label">стилей</span>
+                    </div>
+                    <div class="stat-div"></div>
+                    <div class="stat">
+                        <span class="stat-num">~2 мин</span
+                        ><span class="stat-label">генерация</span>
+                    </div>
+                    <div class="stat-div"></div>
+                    <div class="stat">
+                        <span class="stat-num">от 99 ₽</span
+                        ><span class="stat-label">за кадр</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom-of-hero scroll tease: animated line + graceful phrase (replaces SCROLL) -->
+            <div
+                class="hero-scroll-tease"
+                id="heroScrollTease"
+                aria-label="Листай вниз"
+            >
+                <span class="hero-scroll-tease__line"></span>
+                <span class="hero-scroll-tease__text"
+                    >Загляни ниже — стили, примеры, тарифы</span
+                >
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ STYLES ═══════════════════════ -->
+        <section class="styles-section" id="styles">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">18 стилей и сервисов</span>
+                    <h2 class="section-title">Выбери свой стиль</h2>
+                    <p class="section-sub">
+                        Готовые стили на любой повод — деловые, нежные,
+                        праздничные, мемные. Или опиши свой сценарий.
+                    </p>
+                    <a href="styles-guide.html" class="btn btn--guide"
+                        >📖 Путеводитель по стилям →</a
+                    >
+                </div>
+
+                <div class="styles-grid">
+                    <div
+                        class="style-card reveal is-popular"
+                        data-style="old_money"
+                    >
+                        <div class="style-icon style-icon--svg" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5.5 7.4 L8.5 5.6 L11 8.6 L13 8.6 L15.5 5.6 L18.5 7.4 L17.8 20.4 Q17.7 21.4 16.7 21.4 L7.3 21.4 Q6.3 21.4 6.2 20.4 Z" fill="#d6b889"/>
+                                <path d="M12 9 L13 8.6 L15.5 5.6 L18.5 7.4 L17.8 20.4 Q17.7 21.4 16.7 21.4 L12 21.4 Z" fill="#b89868" opacity="0.42"/>
+                                <path d="M8.5 5.6 L11 8.6 L9.3 9.9 Z" fill="#fffaf0"/>
+                                <path d="M15.5 5.6 L13 8.6 L14.7 9.9 Z" fill="#fffaf0"/>
+                                <path d="M11 8.6 L12 11.2 L13 8.6 Z" fill="#8a7a5f"/>
+                                <line x1="12" y1="11.2" x2="12" y2="15.6" stroke="#8a7a5f" stroke-width="0.42" stroke-linecap="round"/>
+                                <circle cx="12" cy="13.4" r="0.55" fill="#fffaf0"/>
+                                <path d="M7.2 14.4 Q9 15.6 10.6 14.4 M13.4 14.4 Q15 15.6 16.8 14.4 M7 17.1 Q9 18.3 10.6 17.1 M13.4 17.1 Q15 18.3 17 17.1 M7 19.6 Q9 20.6 10.6 19.6 M13.4 19.6 Q15 20.6 17 19.6" stroke="#a99068" stroke-width="0.45" fill="none" stroke-linecap="round" opacity="0.78"/>
+                                <path d="M5.5 7.4 L8.5 5.6 L11 8.6 L13 8.6 L15.5 5.6 L18.5 7.4 L17.8 20.4 Q17.7 21.4 16.7 21.4 L7.3 21.4 Q6.3 21.4 6.2 20.4 Z" fill="none" stroke="#8a7a5f" stroke-width="0.4" stroke-linejoin="round" opacity="0.55"/>
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>Old Money</h3>
+                            <p>
+                                Светлый интерьер, бежевые тона, мягкий дневной
+                                свет — спокойный и дорогой образ.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div
+                        class="style-card reveal is-popular"
+                        data-style="linkedin_pro"
+                    >
+                        <div class="style-icon style-icon--svg" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M9.5 6 V5 Q9.5 3.6 10.8 3.6 H13.2 Q14.5 3.6 14.5 5 V6" stroke="#8a8f99" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                                <rect x="3" y="6.6" width="18" height="13" rx="1.6" fill="#2f4a6f"/>
+                                <rect x="3" y="6.6" width="18" height="2.8" rx="1.6" fill="#3a5a87"/>
+                                <line x1="3.6" y1="9.3" x2="20.4" y2="9.3" stroke="#1d3553" stroke-width="0.45"/>
+                                <rect x="10.4" y="11.4" width="3.2" height="2.4" rx="0.4" fill="#d8a948"/>
+                                <rect x="11.3" y="12.3" width="1.4" height="0.7" rx="0.2" fill="#5a3a14"/>
+                                <rect x="3" y="6.6" width="18" height="13" rx="1.6" fill="none" stroke="#4a6f9f" stroke-width="0.35" opacity="0.6"/>
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>LinkedIn Pro</h3>
+                            <p>
+                                Нейтральный фон, собранный образ, взгляд в
+                                камеру — профессиональный headshot для резюме
+                                или профиля.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div
+                        class="style-card reveal is-popular"
+                        data-style="cinematic"
+                    >
+                        <div class="style-icon style-icon--svg" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2.6 4.6 L20.6 8.2 L20 11.2 L2 7.6 Z" fill="#1a1a1a"/>
+                                <path d="M4.6 5.05 L3.8 7.45 L6.4 7.97 L7.2 5.55 Z" fill="#fefdfb"/>
+                                <path d="M9.4 5.95 L8.6 8.36 L11.2 8.88 L12 6.45 Z" fill="#fefdfb"/>
+                                <path d="M14.2 6.85 L13.4 9.27 L16 9.79 L16.8 7.35 Z" fill="#fefdfb"/>
+                                <rect x="2.6" y="10.2" width="18.8" height="10.2" rx="1" fill="#1a1a1a"/>
+                                <rect x="2.6" y="10.2" width="18.8" height="1.4" fill="#e89e35"/>
+                                <path d="M5 14 H12 M5 16.6 H10 M14 14 H19 M14 16.6 H17.6" stroke="#666" stroke-width="0.55" stroke-linecap="round" opacity="0.85"/>
+                                <rect x="2.6" y="10.2" width="18.8" height="10.2" rx="1" fill="none" stroke="#3a3a3a" stroke-width="0.4"/>
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>Cinematic Film</h3>
+                            <p>
+                                Тёплые тени, мягкий расфокус и атмосфера
+                                дорогого кино — самый универсальный и красивый
+                                стиль.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div class="style-card reveal" data-style="beauty">
+                        <div class="style-icon style-icon--svg" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 9.4 L19 9.4 L12 3.6 Z" fill="#f5c4cf"/>
+                                <path d="M5 9.4 L19 9.4 L12 21.6 Z" fill="#e8a3b3"/>
+                                <path d="M5 9.4 L8.6 3.6 L15.4 3.6 L19 9.4 M8.6 3.6 L12 9.4 L15.4 3.6 M5 9.4 L12 21.6 L19 9.4 M9.3 9.4 L12 21.6 M14.7 9.4 L12 21.6" stroke="#fce7eb" stroke-width="0.5" fill="none" stroke-linejoin="round" opacity="0.9"/>
+                                <path d="M7.4 5 L8.6 6.4" stroke="#ffffff" stroke-width="0.85" stroke-linecap="round" opacity="0.95"/>
+                                <path d="M5 9.4 L8.6 3.6 L15.4 3.6 L19 9.4 L12 21.6 Z" fill="none" stroke="#d4778c" stroke-width="0.45" stroke-linejoin="round" opacity="0.6"/>
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>Beauty Cover</h3>
+                            <p>
+                                Студийный крупный план, чистый свет и аккуратная
+                                ретушь — кадр как с обложки журнала.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div class="style-card reveal" data-style="vintage_dinner">
+                        <div class="style-icon style-icon--svg" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 7.6 C9.6 5.4 10.5 2.8 12 1.4 C13.5 2.8 14.4 5.4 12 7.6 Z" fill="#f59330"/>
+                                <path d="M12 6.7 C10.7 5.4 11.2 3.5 12 2.5 C12.8 3.5 13.3 5.4 12 6.7 Z" fill="#fde08a"/>
+                                <path d="M12 5.8 C11.3 5.1 11.55 4.1 12 3.5 C12.45 4.1 12.7 5.1 12 5.8 Z" fill="#ffffff" opacity="0.8"/>
+                                <line x1="12" y1="9" x2="12" y2="7.6" stroke="#3a2a14" stroke-width="0.6" stroke-linecap="round"/>
+                                <rect x="9.6" y="9" width="4.8" height="10.6" rx="0.6" fill="#f0e3c8"/>
+                                <path d="M14.4 11 Q15.2 14.2 14.4 16 L14.4 11.6 Z" fill="#e0cfa2"/>
+                                <path d="M9.6 9 H14.4" stroke="#d4c2a0" stroke-width="0.45"/>
+                                <path d="M7.3 19.6 H16.7 L15.4 21.8 H8.6 Z" fill="#6f1f24"/>
+                                <line x1="7.6" y1="19.95" x2="16.4" y2="19.95" stroke="#a8444a" stroke-width="0.35" opacity="0.8"/>
+                                <rect x="9.6" y="9" width="4.8" height="10.6" rx="0.6" fill="none" stroke="#a89578" stroke-width="0.35"/>
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>Vintage Dinner</h3>
+                            <p>
+                                Свечи, бархат, тёплый вечер — образ в духе
+                                старого Голливуда.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div
+                        class="style-card reveal is-new"
+                        data-style="night_glam"
+                    >
+                        <div class="style-icon style-icon--svg" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M15 3.4 A8.6 8.6 0 1 0 20.6 12.8 A6.7 6.7 0 0 1 15 3.4 Z" fill="#e4dafe"/>
+                                <path d="M15 3.4 A8.6 8.6 0 1 0 20.6 12.8 A6.7 6.7 0 0 1 15 3.4 Z" fill="none" stroke="#bca8f0" stroke-width="0.4"/>
+                                <circle cx="12.4" cy="8.4" r="0.65" fill="#ffffff" opacity="0.55"/>
+                                <circle cx="14" cy="11" r="0.4" fill="#ffffff" opacity="0.45"/>
+                                <path d="M5 5 L5.55 6.55 L7.1 7.1 L5.55 7.65 L5 9.2 L4.45 7.65 L2.9 7.1 L4.45 6.55 Z" fill="#fbbf24"/>
+                                <path d="M4.6 17.4 L5.05 18.55 L6.2 19 L5.05 19.45 L4.6 20.6 L4.15 19.45 L3 19 L4.15 18.55 Z" fill="#f472b6"/>
+                                <path d="M19 18.4 L19.36 19.35 L20.3 19.7 L19.36 20.05 L19 21 L18.64 20.05 L17.7 19.7 L18.64 19.35 Z" fill="#fbbf24"/>
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>Night Glam</h3>
+                            <p>
+                                Ночной город, эффектный наряд и свет фар — яркий
+                                вечерний кадр.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div class="style-card reveal" data-style="bw_editorial">
+                        <div
+                            class="style-icon style-icon--svg"
+                            aria-hidden="true"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="24"
+                                height="24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M12 5.5 C10.5 3 7 2.5 5 5 C2.5 8 4 12 6.5 14.5 C8.5 16.5 12 20 12 20 Z"
+                                    fill="#fafafa"
+                                />
+                                <path
+                                    d="M12 5.5 C13.5 3 17 2.5 19 5 C21.5 8 20 12 17.5 14.5 C15.5 16.5 12 20 12 20 Z"
+                                    fill="#0d0d0d"
+                                />
+                                <path
+                                    d="M12 5.5 C10.5 3 7 2.5 5 5 C2.5 8 4 12 6.5 14.5 C8.5 16.5 12 20 12 20 C12 20 15.5 16.5 17.5 14.5 C20 12 21.5 8 19 5 C17 2.5 13.5 3 12 5.5 Z"
+                                    fill="none"
+                                    stroke="#d4d4d4"
+                                    stroke-width="0.9"
+                                    stroke-linejoin="round"
+                                />
+                                <line
+                                    x1="12"
+                                    y1="5.5"
+                                    x2="12"
+                                    y2="20"
+                                    stroke="#d4d4d4"
+                                    stroke-width="0.5"
+                                    opacity="0.55"
+                                />
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>B&amp;W Editorial</h3>
+                            <p>
+                                Чёрно-белый портрет с жёстким контрастом теней —
+                                строго и графично.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div class="style-card reveal" data-style="street_style">
+                        <div class="style-icon style-icon--svg" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="16.6" cy="8.6" r="3" fill="#f0a050" opacity="0.9"/>
+                                <rect x="3" y="11" width="4.2" height="9" fill="#3a3a45"/>
+                                <rect x="7.2" y="8" width="3.8" height="12" fill="#525560"/>
+                                <rect x="11" y="5" width="3.6" height="15" fill="#3a3a45"/>
+                                <rect x="14.6" y="10" width="3.3" height="10" fill="#525560"/>
+                                <rect x="17.9" y="12.4" width="3.1" height="7.6" fill="#3a3a45"/>
+                                <rect x="11.6" y="7" width="0.85" height="1.1" fill="#f0c97a"/>
+                                <rect x="13.2" y="7" width="0.85" height="1.1" fill="#f0c97a"/>
+                                <rect x="11.6" y="10" width="0.85" height="1.1" fill="#f0c97a"/>
+                                <rect x="13.2" y="10" width="0.85" height="1.1" fill="#f0c97a"/>
+                                <rect x="11.6" y="13" width="0.85" height="1.1" fill="#f0c97a" opacity="0.7"/>
+                                <rect x="13.2" y="13" width="0.85" height="1.1" fill="#f0c97a" opacity="0.7"/>
+                                <rect x="15.3" y="12" width="0.7" height="0.9" fill="#f0c97a" opacity="0.85"/>
+                                <rect x="16.4" y="14" width="0.7" height="0.9" fill="#f0c97a" opacity="0.7"/>
+                                <rect x="2" y="20" width="20" height="1.4" fill="#1f1f25"/>
+                                <path d="M5.4 14 V20 M3.7 13 H7.1" stroke="#9aa" stroke-width="0.55" stroke-linecap="round"/>
+                                <circle cx="5.4" cy="13" r="0.65" fill="#fbbf24"/>
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>Street Style</h3>
+                            <p>
+                                Городская улица, непринуждённый стиль — как кадр
+                                с обычной прогулки.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div class="style-card reveal" data-style="k_portrait">
+                        <div class="style-icon style-icon--svg" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5.5 11 Q5.5 4.6 11.5 4 Q18.4 4.4 18.9 10.5 Q19.8 14.5 18 17.6 Q17 19.8 16 20.6 L13.5 20.6 L13.5 16.4 L7 16.4 Q5.5 14 5.5 11 Z" fill="#d4a394"/>
+                                <path d="M7.5 12 Q7.5 7.2 12 6.6 Q16.5 7.2 16.5 12 Q16.5 14.4 15.6 16.1 Q14.5 17.7 13.4 18.1 L13.4 20.4 L10.8 20.4 L10.8 17.5 Q8.3 16.1 7.5 12 Z" fill="#fde7ed"/>
+                                <ellipse cx="14.3" cy="14" rx="1.4" ry="1.1" fill="#f7b9c6" opacity="0.85"/>
+                                <ellipse cx="13.6" cy="11.2" rx="0.5" ry="0.7" fill="#5c3a3f"/>
+                                <circle cx="13.75" cy="10.95" r="0.16" fill="#ffffff"/>
+                                <path d="M12.7 9.9 Q13.7 9.45 14.5 9.9" stroke="#a36a5c" stroke-width="0.55" fill="none" stroke-linecap="round"/>
+                                <path d="M13.6 14.6 Q14.5 15.1 15.3 14.5" stroke="#d4778c" stroke-width="0.75" fill="none" stroke-linecap="round"/>
+                                <ellipse cx="12.6" cy="12.4" rx="0.7" ry="0.35" fill="#ffffff" opacity="0.55"/>
+                                <path d="M17.6 6.4 L17.9 7.3 L18.8 7.6 L17.9 7.9 L17.6 8.8 L17.3 7.9 L16.4 7.6 L17.3 7.3 Z" fill="#fbbf24"/>
+                                <path d="M4 9.4 L4.18 10 L4.78 10.2 L4.18 10.4 L4 11 L3.82 10.4 L3.22 10.2 L3.82 10 Z" fill="#f472b6"/>
+                                <path d="M19.4 15.4 L19.6 16 L20.2 16.2 L19.6 16.4 L19.4 17 L19.2 16.4 L18.6 16.2 L19.2 16 Z" fill="#fbbf24" opacity="0.9"/>
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>Soft Selfie</h3>
+                            <p>
+                                Нежный портрет с сияющей кожей и мягким
+                                пастельным светом.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div class="style-card reveal" data-style="cafe_aesthetic">
+                        <div
+                            class="style-icon style-icon--svg"
+                            aria-hidden="true"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="24"
+                                height="24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M9 4 Q10 2.5 9 1"
+                                    stroke="#e8a86b"
+                                    stroke-width="1.4"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    opacity="0.85"
+                                />
+                                <path
+                                    d="M13 4 Q14 2.5 13 1"
+                                    stroke="#e8a86b"
+                                    stroke-width="1.4"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                />
+                                <path
+                                    d="M5 8 H17 L16 19 Q15.5 21 13.5 21 H8.5 Q6.5 21 6 19 Z"
+                                    fill="#d99565"
+                                />
+                                <path
+                                    d="M17 10 Q20.5 10.5 20.5 13.5 Q20.5 16.5 17 17"
+                                    stroke="#d99565"
+                                    stroke-width="1.6"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                />
+                                <ellipse
+                                    cx="11"
+                                    cy="8"
+                                    rx="6.2"
+                                    ry="1.2"
+                                    fill="#fef3e2"
+                                />
+                                <path
+                                    d="M11 6.5 C9.8 5.4 8.4 6.6 9.4 7.6 C10.2 8.4 11 8.8 11 8.8 C11 8.8 11.8 8.4 12.6 7.6 C13.6 6.6 12.2 5.4 11 6.5 Z"
+                                    fill="#d99565"
+                                    opacity="0.7"
+                                />
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>Café Aesthetic</h3>
+                            <p>
+                                Стильное кафе, тёплый свет и атмосфера
+                                неспешного утра.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div class="style-card reveal" data-style="riviera_summer">
+                        <div class="style-icon style-icon--svg" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="17.2" cy="6.6" r="3.2" fill="#f0c454"/>
+                                <path d="M17.2 1.7 V3.3 M12.4 6.6 H14 M20.4 6.6 H22 M14 3.5 L15 4.4 M20.4 3.5 L19.4 4.4 M14 9.7 L15 8.8 M20.4 9.7 L19.4 8.8" stroke="#f0c454" stroke-width="0.75" stroke-linecap="round"/>
+                                <path d="M4 9.8 Q6.4 4 11 6.2" stroke="#3a8a4a" stroke-width="0.95" fill="none" stroke-linecap="round"/>
+                                <path d="M7 6.6 L6.5 8.2 M8.6 6 L8.4 7.6 M10 5.7 L10.2 7.1 M5.5 8.2 L5 9.7" stroke="#5fa05a" stroke-width="0.75" stroke-linecap="round"/>
+                                <path d="M1 14 Q5 12 9 14 T17 14 T23 14" stroke="#3aa7c9" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+                                <path d="M1 17 Q5 15 9 17 T17 17 T23 17" stroke="#2e8aab" stroke-width="1.55" fill="none" stroke-linecap="round" opacity="0.95"/>
+                                <path d="M1 20 Q5 18.4 9 20 T17 20 T23 20" stroke="#1f6886" stroke-width="1.45" fill="none" stroke-linecap="round" opacity="0.9"/>
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>Riviera Summer</h3>
+                            <p>
+                                Средиземноморская терраса, лёгкая одежда и
+                                летнее солнце.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div class="style-card reveal" data-style="spring_bloom">
+                        <div class="style-icon style-icon--svg" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 20.5 Q9 16.2 13 11 Q17 6 21 3" stroke="#6b3e1f" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+                                <path d="M8 17.3 L8.9 18.2 M14 11 L13.4 12 M17 7 L17.5 7.7" stroke="#6b3e1f" stroke-width="0.7" stroke-linecap="round"/>
+                                <g>
+                                    <circle cx="15.6" cy="4.5" r="1.4" fill="#fdb6c1"/>
+                                    <circle cx="18.4" cy="4.5" r="1.4" fill="#fdb6c1"/>
+                                    <circle cx="16" cy="6.6" r="1.4" fill="#fdb6c1"/>
+                                    <circle cx="18" cy="6.6" r="1.4" fill="#fdb6c1"/>
+                                    <circle cx="17" cy="3.4" r="1.4" fill="#fdb6c1"/>
+                                    <circle cx="17" cy="5" r="0.9" fill="#fce7eb"/>
+                                    <circle cx="17" cy="5" r="0.32" fill="#e85684"/>
+                                </g>
+                                <g>
+                                    <circle cx="10" cy="11.5" r="1" fill="#fdc7d0"/>
+                                    <circle cx="12" cy="11.5" r="1" fill="#fdc7d0"/>
+                                    <circle cx="10.3" cy="13.2" r="1" fill="#fdc7d0"/>
+                                    <circle cx="11.7" cy="13.2" r="1" fill="#fdc7d0"/>
+                                    <circle cx="11" cy="10.8" r="1" fill="#fdc7d0"/>
+                                    <circle cx="11" cy="12" r="0.55" fill="#fce7eb"/>
+                                </g>
+                                <g>
+                                    <circle cx="5.2" cy="18" r="0.75" fill="#fdd5dc"/>
+                                    <circle cx="6.8" cy="18" r="0.75" fill="#fdd5dc"/>
+                                    <circle cx="5.5" cy="19.2" r="0.75" fill="#fdd5dc"/>
+                                    <circle cx="6.5" cy="19.2" r="0.75" fill="#fdd5dc"/>
+                                    <circle cx="6" cy="17.3" r="0.75" fill="#fdd5dc"/>
+                                    <circle cx="6" cy="18.3" r="0.42" fill="#fce7eb"/>
+                                </g>
+                                <ellipse cx="20" cy="15" rx="0.7" ry="0.38" fill="#fdb6c1" transform="rotate(45 20 15)"/>
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>Spring Bloom</h3>
+                            <p>
+                                Весенняя улица, цветущие деревья и мягкий
+                                утренний свет.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div class="style-card reveal is-new" data-style="bouquet">
+                        <div
+                            class="style-icon style-icon--svg"
+                            aria-hidden="true"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="24"
+                                height="24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M6.5 13 Q12 15.5 17.5 13 L15.5 22 H8.5 Z"
+                                    fill="#e6d3b3"
+                                />
+                                <path
+                                    d="M9.5 18 H14.5"
+                                    stroke="#8a7a5f"
+                                    stroke-width="0.5"
+                                    fill="none"
+                                />
+                                <path
+                                    d="M8 13 L10 8 M12 13 L12 7 M16 13 L14 8"
+                                    stroke="#5fa05a"
+                                    stroke-width="1.4"
+                                    stroke-linecap="round"
+                                    fill="none"
+                                />
+                                <ellipse
+                                    cx="9"
+                                    cy="11"
+                                    rx="1.5"
+                                    ry="0.8"
+                                    fill="#5fa05a"
+                                    transform="rotate(-30 9 11)"
+                                />
+                                <ellipse
+                                    cx="15"
+                                    cy="11"
+                                    rx="1.5"
+                                    ry="0.8"
+                                    fill="#5fa05a"
+                                    transform="rotate(30 15 11)"
+                                />
+                                <circle
+                                    cx="7.5"
+                                    cy="6"
+                                    r="2.8"
+                                    fill="#f4a4ad"
+                                />
+                                <circle
+                                    cx="16.5"
+                                    cy="6"
+                                    r="2.8"
+                                    fill="#f4a4ad"
+                                />
+                                <circle cx="12" cy="4" r="3.2" fill="#e8527a" />
+                                <circle cx="12" cy="4" r="1" fill="#fce7eb" />
+                                <circle
+                                    cx="7.5"
+                                    cy="6"
+                                    r="0.8"
+                                    fill="#fce7eb"
+                                    opacity="0.7"
+                                />
+                                <circle
+                                    cx="16.5"
+                                    cy="6"
+                                    r="0.8"
+                                    fill="#fce7eb"
+                                    opacity="0.7"
+                                />
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>Bouquet Portrait</h3>
+                            <p>
+                                Белое платье, охапка цветов и нежный
+                                естественный свет.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div
+                        class="style-card reveal is-new"
+                        data-style="dream_studio"
+                    >
+                        <div
+                            class="style-icon style-icon--svg"
+                            aria-hidden="true"
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                width="24"
+                                height="24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M12 2 L13.6 10.4 L22 12 L13.6 13.6 L12 22 L10.4 13.6 L2 12 L10.4 10.4 Z"
+                                    fill="#d18ffc"
+                                />
+                                <path
+                                    d="M19 4 L19.6 6.4 L22 7 L19.6 7.6 L19 10 L18.4 7.6 L16 7 L18.4 6.4 Z"
+                                    fill="#fbbf24"
+                                />
+                                <path
+                                    d="M5 16 L5.4 17.6 L7 18 L5.4 18.4 L5 20 L4.6 18.4 L3 18 L4.6 17.6 Z"
+                                    fill="#f472b6"
+                                />
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>Dream Studio</h3>
+                            <p>
+                                Развевающаяся ткань, парящие капли воды и яркий
+                                контровый луч — арт-кадр.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div
+                        class="style-card reveal style-service"
+                        data-style="retouch_clean"
+                    >
+                        <div class="style-icon style-icon--svg" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19 4 L8 18.5" stroke="#a17042" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M18.4 4.6 L8.6 18" stroke="#d8a868" stroke-width="0.75" stroke-linecap="round" opacity="0.85"/>
+                                <path d="M19.6 2.6 L20.65 5.95 L24 7 L20.65 8.05 L19.6 11.4 L18.55 8.05 L15.2 7 L18.55 5.95 Z" fill="#fbbf24"/>
+                                <path d="M19.6 4 L20.1 5.65 L21.75 6.15 L20.1 6.65 L19.6 8.3 L19.1 6.65 L17.45 6.15 L19.1 5.65 Z" fill="#fde08a"/>
+                                <path d="M6 19.6 L6.4 20.55 L7.35 20.95 L6.4 21.35 L6 22.3 L5.6 21.35 L4.65 20.95 L5.6 20.55 Z" fill="#e89e35"/>
+                                <path d="M14 13 L14.32 13.8 L15.12 14.12 L14.32 14.44 L14 15.24 L13.68 14.44 L12.88 14.12 L13.68 13.8 Z" fill="#ffd870"/>
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>Retouch &amp; Clean <span class="style-tag-svc">сервис</span></h3>
+                            <p>
+                                Убираем с готового фото лишнее — людей,
+                                предметы, дефекты. Обязательно укажи в
+                                пожеланиях что именно.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div
+                        class="style-card reveal is-holiday"
+                        data-style="russia_day"
+                        data-holiday-theme="russia"
+                    >
+                        <div class="style-icon style-icon--svg style-icon--star" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M9 11 L3.8 17.2 L5.8 18.6 L11 13 Z" fill="#0039a6"/>
+                                <path d="M9 11 L3.8 17.2 L4.5 17.7 L9.7 11.5 Z" fill="#ffffff" opacity="0.55"/>
+                                <path d="M15 11 L20.2 17.2 L18.2 18.6 L13 13 Z" fill="#d52b1e"/>
+                                <path d="M15 11 L20.2 17.2 L19.5 17.7 L14.3 11.5 Z" fill="#ffffff" opacity="0.45"/>
+                                <path d="M12 11.4 Q5.6 8.2 7 5 Q9 3 12 6.4 Z" fill="#f5f5f5"/>
+                                <path d="M12 11.4 Q5.6 8.2 7 5 Q9 3 12 6.4 Z" fill="none" stroke="#bcbcbc" stroke-width="0.45" stroke-linejoin="round"/>
+                                <path d="M12 11.4 Q18.4 8.2 17 5 Q15 3 12 6.4 Z" fill="#0039a6"/>
+                                <ellipse cx="12" cy="9.6" rx="2.5" ry="2.1" fill="#d52b1e"/>
+                                <ellipse cx="11.4" cy="8.85" rx="0.75" ry="0.5" fill="#ffffff" opacity="0.5"/>
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>12 июня · День России</h3>
+                            <p>
+                                Праздничный летний портрет ко Дню России — 6
+                                сценариев на выбор.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div
+                        class="style-card reveal is-holiday"
+                        data-style="family_set"
+                        data-holiday-theme="family"
+                    >
+                        <div class="style-icon style-icon--svg style-icon--star" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="15.4" y="5.4" width="2.2" height="4" fill="#8d3f24"/>
+                                <rect x="15" y="5.2" width="3" height="0.8" fill="#6d2f1a"/>
+                                <path d="M2.6 12.6 L12 3.6 L21.4 12.6 L19.4 12.6 L12 5.6 L4.6 12.6 Z" fill="#c25d36"/>
+                                <rect x="4.6" y="11.6" width="14.8" height="9.2" fill="#f0c290"/>
+                                <rect x="10.5" y="14.6" width="3" height="6.2" rx="0.3" fill="#7a3d20"/>
+                                <circle cx="12.9" cy="17.7" r="0.3" fill="#fbbf24"/>
+                                <path d="M7.5 14 C7 13.2 6 13.1 5.6 13.8 C5.2 14.5 5.7 15.3 6.2 15.8 C6.7 16.3 7.5 16.9 7.5 16.9 C7.5 16.9 8.3 16.3 8.8 15.8 C9.3 15.3 9.8 14.5 9.4 13.8 C9 13.1 8 13.2 7.5 14 Z" fill="#ffb84d"/>
+                                <rect x="14.6" y="13.6" width="3.2" height="3.2" rx="0.3" fill="#ffb84d"/>
+                                <line x1="16.2" y1="13.6" x2="16.2" y2="16.8" stroke="#c25d36" stroke-width="0.4"/>
+                                <line x1="14.6" y1="15.2" x2="17.8" y2="15.2" stroke="#c25d36" stroke-width="0.4"/>
+                                <rect x="4.6" y="20.4" width="14.8" height="0.6" fill="#8d3f24"/>
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>Семейные фотосеты</h3>
+                            <p>
+                                Тёплый семейный кадр на 2–5 человек — 6 уютных
+                                сценариев.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div
+                        class="style-card reveal is-new style-coming-soon"
+                        data-style="funny_set"
+                    >
+                        <div class="style-icon style-icon--svg style-icon--star" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9" fill="#fbbf24"/>
+                                <path d="M12 3 A9 9 0 0 1 21 12 A9 9 0 0 1 12 21 Z" fill="#000000" opacity="0.07"/>
+                                <path d="M6.5 10.5 Q8.5 9 10.5 10.5" stroke="#3a2a14" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                                <ellipse cx="15.2" cy="10.5" rx="1.1" ry="1.4" fill="#3a2a14"/>
+                                <circle cx="15.5" cy="10.05" r="0.32" fill="#ffffff"/>
+                                <path d="M7.5 13.6 Q12 19.2 16.5 13.6 Z" fill="#3a2a14"/>
+                                <path d="M10.6 16.4 Q12 18.5 13.4 16.4 Q13.4 17.5 12 17.8 Q10.6 17.5 10.6 16.4 Z" fill="#f06292"/>
+                                <path d="M5.5 14.4 Q4.7 14.7 4.4 15.4" stroke="#3aa0ff" stroke-width="0.85" fill="none" stroke-linecap="round" opacity="0.85"/>
+                                <path d="M20.5 5 L21 6.6 L22.6 7.1 L21 7.6 L20.5 9.2 L20 7.6 L18.4 7.1 L20 6.6 Z" fill="#f472b6"/>
+                                <circle cx="12" cy="12" r="9" fill="none" stroke="#fde08a" stroke-width="0.45" opacity="0.7"/>
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>Кино, мемы и приколы <span class="style-tag-svc">скоро</span></h3>
+                            <p>
+                                Смешной фотосет в кино-эстетике без косплея — скоро добавим!
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                    <div
+                        class="style-card style-service style-custom reveal"
+                        onclick="onCustomStyle()"
+                    >
+                        <div class="style-icon style-icon--svg" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 19.4 L7.4 16 L18 5.4 L21 8.4 L10.4 19 L7 20 L5 21 L4 21 Z" fill="#f0c97a"/>
+                                <path d="M18 5.4 L21 8.4 L19.4 10 L16.4 7 Z" fill="#e85684"/>
+                                <path d="M4 19.4 L7.4 16 L8.4 17 L5 20.4 Z" fill="#3a2a14"/>
+                                <line x1="8.5" y1="15.5" x2="19" y2="5" stroke="#a37230" stroke-width="0.4" opacity="0.85"/>
+                                <path d="M19.5 14 L19.85 14.95 L20.8 15.3 L19.85 15.65 L19.5 16.6 L19.15 15.65 L18.2 15.3 L19.15 14.95 Z" fill="#fbbf24"/>
+                            </svg>
+                        </div>
+                        <div class="style-info">
+                            <h3>Свой сценарий</h3>
+                            <p>
+                                Опиши свою идею — соберём стиль под тебя,
+                                деталями поделишься на шаге пожеланий.
+                            </p>
+                        </div>
+                        <div class="style-arrow">→</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ HOW IT WORKS ═══════════════════════ -->
+        <section class="how-section" id="how">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">как это работает</span>
+                    <h2 class="section-title">Всё просто</h2>
+                </div>
+                <div class="steps">
+                    <div class="step reveal">
+                        <div class="step-num">01</div>
+                        <div class="step-content">
+                            <h3>Выбираешь стиль</h3>
+                            <p>
+                                14 авторских стилей, праздничный «12 июня»,
+                                семейные фотосеты, сервис ретуши — или опиши
+                                свою идею, соберём стиль под тебя.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="step-arrow reveal" aria-hidden="true">→</div>
+                    <div class="step reveal">
+                        <div class="step-num">02</div>
+                        <div class="step-content">
+                            <h3>Присылаешь 1–3 фото</h3>
+                            <p>
+                                Лицо крупно, дневной свет, без очков и жёстких
+                                фильтров — этого достаточно.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="step-arrow reveal" aria-hidden="true">→</div>
+                    <div class="step reveal">
+                        <div class="step-num">03</div>
+                        <div class="step-content">
+                            <h3>Получаешь кадры</h3>
+                            <p>
+                                За пару минут готовое фото прилетает тебе
+                                обратно — сразу можно скачать.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="how-cta reveal">
+                    <button class="btn btn--primary" onclick="openChat()">
+                        Начать съёмку 📸
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ SAMPLES SLIDER ═══════════════════════ -->
+        <section class="samples-section" id="samples">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">результаты</span>
+                    <h2 class="section-title">Примеры работ</h2>
+                    <p class="section-sub">
+                        Покажи не только «красиво», а разные поводы: профиль,
+                        подарок, семейный кадр, настроение или смешная аватарка.
+                    </p>
+                </div>
+            </div>
+
+            <div class="slider-wrap">
+                <div class="slider-track" id="sliderTrack">
+                    <div class="slide">
+                        <div
+                            class="slide-img"
+                            style="
+                                background-image: url(&quot;images/samples/old_money.jpg&quot;);
+                            "
+                        ></div>
+                        <div class="slide-info">
+                            <span class="slide-tag">👔 Old Money</span>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div
+                            class="slide-img"
+                            style="
+                                background-image: url(&quot;images/samples/linkedin_pro.jpg&quot;);
+                            "
+                        ></div>
+                        <div class="slide-info">
+                            <span class="slide-tag">💼 LinkedIn Pro</span>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div
+                            class="slide-img"
+                            style="
+                                background-image: url(&quot;images/samples/cinematic.jpg&quot;);
+                            "
+                        ></div>
+                        <div class="slide-info">
+                            <span class="slide-tag">🎬 Cinematic Film</span>
+                        </div>
+                    </div>
+                    <div
+                        class="slide slide--holiday"
+                        data-holiday-theme="russia"
+                    >
+                        <div
+                            class="slide-img slide-img--holiday"
+                            style="
+                                background-image: url(&quot;images/samples/russia_day.jpg&quot;);
+                            "
+                        ></div>
+                        <div class="slide-info">
+                            <span class="slide-tag slide-tag--holiday"
+                                >🎀 12 июня · День России</span
+                            >
+                        </div>
+                    </div>
+                    <div
+                        class="slide slide--holiday"
+                        data-holiday-theme="family"
+                    >
+                        <div
+                            class="slide-img slide-img--holiday"
+                            style="
+                                background-image: url(&quot;images/samples/family_set.jpg&quot;);
+                            "
+                        ></div>
+                        <div class="slide-info">
+                            <span class="slide-tag slide-tag--holiday"
+                                >🏡 Семейные фотосеты</span
+                            >
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div
+                            class="slide-img"
+                            style="
+                                background-image: url(&quot;images/samples/beauty.jpg&quot;);
+                            "
+                        ></div>
+                        <div class="slide-info">
+                            <span class="slide-tag">💎 Beauty Cover</span>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div
+                            class="slide-img"
+                            style="
+                                background-image: url(&quot;images/samples/vintage_dinner.jpg&quot;);
+                            "
+                        ></div>
+                        <div class="slide-info">
+                            <span class="slide-tag">🕯️ Vintage Dinner</span>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div
+                            class="slide-img"
+                            style="
+                                background-image: url(&quot;images/samples/night_glam.jpg&quot;);
+                            "
+                        ></div>
+                        <div class="slide-info">
+                            <span class="slide-tag">✨ Night Glam</span>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div
+                            class="slide-img"
+                            style="
+                                background-image: url(&quot;images/samples/bw_editorial.jpg&quot;);
+                            "
+                        ></div>
+                        <div class="slide-info">
+                            <span class="slide-tag">🖤 B&amp;W Editorial</span>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div
+                            class="slide-img"
+                            style="
+                                background-image: url(&quot;images/samples/street_style.jpg&quot;);
+                            "
+                        ></div>
+                        <div class="slide-info">
+                            <span class="slide-tag">🏙️ Street Style</span>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div
+                            class="slide-img"
+                            style="
+                                background-image: url(&quot;images/samples/k_portrait.jpg&quot;);
+                            "
+                        ></div>
+                        <div class="slide-info">
+                            <span class="slide-tag">🪞 Soft Selfie</span>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div
+                            class="slide-img"
+                            style="
+                                background-image: url(&quot;images/samples/spring_bloom.jpg&quot;);
+                            "
+                        ></div>
+                        <div class="slide-info">
+                            <span class="slide-tag">🌷 Spring Bloom</span>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div
+                            class="slide-img"
+                            style="
+                                background-image: url(&quot;images/samples/bouquet.jpg&quot;);
+                            "
+                        ></div>
+                        <div class="slide-info">
+                            <span class="slide-tag">💐 Bouquet Portrait</span>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div
+                            class="slide-img"
+                            style="
+                                background-image: url(&quot;images/samples/dream_studio.jpg&quot;);
+                            "
+                        ></div>
+                        <div class="slide-info">
+                            <span class="slide-tag">💫 Dream Studio</span>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div
+                            class="slide-img"
+                            style="
+                                background-image: url(&quot;images/samples/film_photography.jpg&quot;);
+                            "
+                        ></div>
+                        <div class="slide-info">
+                            <span class="slide-tag">📷 Film Photography</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button
+                    class="slider-arrow slider-prev"
+                    id="sliderPrev"
+                    aria-label="назад"
+                >
+                    <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                    >
+                        <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                </button>
+                <button
+                    class="slider-arrow slider-next"
+                    id="sliderNext"
+                    aria-label="вперёд"
+                >
+                    <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                    >
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                </button>
+
+                <div class="slider-dots" id="sliderDots"></div>
+            </div>
+
+            <div class="container">
+                <div class="slider-footer">
+                    <a
+                        href="https://t.me/neiro_whodg"
+                        class="btn btn--ghost"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <svg
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                        >
+                            <path
+                                d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.012 9.479c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.875.742z"
+                            />
+                        </svg>
+                        Ещё примеры в Telegram
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ PACKAGES (TARIFFS) ═══════════════════════ -->
+        <section class="pricing-section" id="packages">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">пакеты</span>
+                    <h2 class="section-title">Пакеты — выгоднее всего</h2>
+                    <p class="section-sub">
+                        Покупаешь пакет один раз и сам решаешь, сколько фото
+                        запустить сейчас.<br />
+                        Остаток — не сгорает, капает на баланс для следующих
+                        заказов.
+                    </p>
+                </div>
+
+                <div class="pack-layout">
+                    <div class="pack-grid">
+                        <div class="pack-card reveal">
+                            <div class="pack-head">
+                                <h3>Старт</h3>
+                                <p class="pack-note">
+                                    3 фото · остаток идёт на баланс
+                                </p>
+                            </div>
+                            <div class="pack-price">179 <span>₽</span></div>
+                            <div class="pack-per">59 ₽ / фото</div>
+                            <ul class="pack-feats">
+                                <li>Запускаешь, сколько нужно сейчас</li>
+                                <li>Остальное копится на балансе</li>
+                                <li>Дешевле, чем поштучно</li>
+                            </ul>
+                            <button
+                                class="btn btn--ghost btn--full"
+                                onclick="openChat('starter')"
+                            >
+                                Выбрать пакет
+                            </button>
+                        </div>
+
+                        <div class="pack-card reveal pack-card--popular">
+                            <span class="pack-badge">🔥 популярный</span>
+                            <div class="pack-head">
+                                <h3>Популярный</h3>
+                                <p class="pack-note">
+                                    6 фото · остаток идёт на баланс
+                                </p>
+                            </div>
+                            <div class="pack-price">329 <span>₽</span></div>
+                            <div class="pack-per">54 ₽ / фото</div>
+                            <ul class="pack-feats">
+                                <li>Запускаешь, сколько нужно сейчас</li>
+                                <li>Остальное копится на балансе</li>
+                                <li>Дешевле, чем поштучно</li>
+                            </ul>
+                            <button
+                                class="btn btn--primary btn--full"
+                                onclick="openChat('popular')"
+                            >
+                                Выбрать пакет
+                            </button>
+                        </div>
+
+                        <div class="pack-card reveal">
+                            <div class="pack-head">
+                                <h3>Премиум</h3>
+                                <p class="pack-note">
+                                    12 фото · остаток идёт на баланс
+                                </p>
+                            </div>
+                            <div class="pack-price">549 <span>₽</span></div>
+                            <div class="pack-per">45 ₽ / фото</div>
+                            <ul class="pack-feats">
+                                <li>Запускаешь, сколько нужно сейчас</li>
+                                <li>Остальное копится на балансе</li>
+                                <li>Дешевле, чем поштучно</li>
+                            </ul>
+                            <button
+                                class="btn btn--ghost btn--full"
+                                onclick="openChat('premium')"
+                            >
+                                Выбрать пакет
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pack-pieces reveal">
+                        <p class="pack-pieces-title">
+                            или поштучно — без копилки, однократно:
+                        </p>
+                        <div class="pack-pieces-row">
+                            <span class="piece-chip"
+                                >1 фото · <b>99 ₽</b></span
+                            >
+                            <span class="piece-chip"
+                                >2 фото · <b>150 ₽</b></span
+                            >
+                            <span class="piece-chip"
+                                >3 фото · <b>179 ₽</b></span
+                            >
+                            <span class="piece-chip"
+                                >5 фото · <b>290 ₽</b></span
+                            >
+                            <span class="piece-chip"
+                                >10 фото · <b>500 ₽</b></span
+                            >
+                        </div>
+                    </div>
+
+                    <div class="pack-trust reveal">
+                        <div class="trust-tile">
+                            <span class="trust-ico">🔒</span>
+                            <h4>Без подписок</h4>
+                            <p>
+                                Покупаешь столько, сколько нужно. Никакой
+                                автосписываемости.
+                            </p>
+                        </div>
+                        <div class="trust-tile">
+                            <span class="trust-ico">🧡</span>
+                            <h4>Остаток не сгорает</h4>
+                            <p>
+                                Неиспользованные кадры капают на баланс —
+                                используй когда угодно.
+                            </p>
+                        </div>
+                        <div class="trust-tile">
+                            <span class="trust-ico">👀</span>
+                            <h4>Ручная проверка</h4>
+                            <p>
+                                Каждую серию лично смотрит ассистент, а не
+                                только AI.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ TELEGRAM CARD ═══════════════════════ -->
+        <section class="tg-section">
+            <div class="container">
+                <div class="tg-card reveal">
+                    <div class="tg-card-ico">✈️</div>
+                    <h3>
+                        Или сразу в Telegram
+                        <span class="tg-card-soft">— Neiro by DG</span>
+                    </h3>
+                    <p>
+                        Тот же баланс и стили — просто удобнее, если телега
+                        всегда под рукой.
+                    </p>
+                    <ul class="tg-card-list">
+                        <li>🎁 1 фото бесплатно для новичков</li>
+                        <li>🔥 Пакеты от 179 ₽ с баланса</li>
+                        <li>💰 Единый счёт с сайтом</li>
+                        <li>📲 История заказов внутри бота</li>
+                    </ul>
+                    <a
+                        class="btn btn--primary btn--full btn--large"
+                        href="https://t.me/neiro_whodg_bot"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        Открыть в Telegram 📸
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ FAQ ═══════════════════════ -->
+        <section class="faq-section" id="faq">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-tag">частые вопросы</span>
+                    <h2 class="section-title">Что обычно спрашивают</h2>
+                </div>
+
+                <div class="faq-list">
+                    <details class="faq-item reveal">
+                        <summary>⏱ Сколько ждать готовые кадры?</summary>
+                        <div class="faq-content">
+                            <div class="faq-content-inner">
+                                <p>
+                                    Обычно <b>3–15 минут</b>. Ассистент
+                                    видит новый заказ, берёт в работу и
+                                    присылает результат. Если ассистента
+                                    сейчас нет на месте — заказ
+                                    автоматически уходит на обработку
+                                    нейросети, и результат приходит ещё
+                                    быстрее. Редко ждать дольше — это
+                                    исключение.
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary>🍋 Кадр не понравился — что делать?</summary>
+                        <div class="faq-content">
+                            <div class="faq-content-inner">
+                                <p>
+                                    Нажми «🍋 Не зашло» под кадром и коротко
+                                    напиши, что именно не устроило — ассистент
+                                    увидит пометку и посмотрит лично. Если
+                                    видно, что кадр явно сломан (лицо
+                                    «плывёт», лишние руки, не тот образ) —
+                                    переделаем без доплаты. Если вопрос во
+                                    вкусе или нужна иная идея — ассистент
+                                    предложит варианты и договорится по
+                                    доплате или переходу на другой стиль.
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary>📷 Какие исходные фото присылать?</summary>
+                        <div class="faq-content">
+                            <div class="faq-content-inner">
+                                <p>
+                                    1–3 чётких фото с лицом крупно, дневной
+                                    свет, взгляд в камеру. Без очков, масок и
+                                    сильных фильтров — нейросеть воспримет всё
+                                    это буквально. Разные ракурсы помогают
+                                    точнее сохранить образ, но можно обойтись
+                                    одним хорошим фото.
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary>💰 Как работает баланс и пакеты?</summary>
+                        <div class="faq-content">
+                            <div class="faq-content-inner">
+                                <p>
+                                    Пакет зачисляет все кадры на баланс сразу.
+                                    При каждом заказе ты сам выбираешь, сколько
+                                    запустить <b>сейчас</b> — остальное остаётся
+                                    на балансе до следующего раза. Баланс не
+                                    сгорает и работает и на сайте, и в
+                                    Telegram-боте.
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary>
+                            🔒 Как устроена оплата и безопасно ли присылать фото?
+                        </summary>
+                        <div class="faq-content">
+                            <div class="faq-content-inner">
+                                <p>
+                                    Оплата — перевод на карту по номеру, без
+                                    автоподписок. Твои исходники видит только
+                                    ассистент в рабочем чате — они не
+                                    публикуются и не передаются третьим лицам.
+                                    Подробнее — в
+                                    <a href="privacy.html" class="faq-link"
+                                        >Согласии на обработку данных</a
+                                    >
+                                    и
+                                    <a href="cookies.html" class="faq-link"
+                                        >Политике cookie</a
+                                    >.
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary>📬 Где получить готовые кадры?</summary>
+                        <div class="faq-content">
+                            <div class="faq-content-inner">
+                                <p>
+                                    Результат приходит туда же, откуда ты
+                                    сделала заказ. Заказ с сайта — фото
+                                    приходит в этот чат на сайте; заказ из
+                                    Telegram-бота — приходит обратно в
+                                    Telegram. Пожалуйста, сохрани фото
+                                    сразу — оно остаётся в рабочем чате,
+                                    но лучше иметь свою копию.
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary>
+                            📖 Где посмотреть что именно будет на фото?
+                        </summary>
+                        <div class="faq-content">
+                            <div class="faq-content-inner">
+                                <p>
+                                    Для каждого из 18 стилей и сервисов есть
+                                    подробное описание — что будет на кадре, для
+                                    кого подходит, какие фото прислать.
+                                    <a href="styles-guide.html" class="faq-link"
+                                        >Открыть путеводитель по стилям →</a
+                                    >
+                                </p>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ FINAL CTA ═══════════════════════ -->
+        <section class="final-cta">
+            <div class="container">
+                <div class="final-inner reveal">
+                    <div class="final-badge">
+                        DG Neiro <span class="brand-soft">Studio</span>
+                    </div>
+                    <h2 class="final-title">Готов(а) попробовать? ✨</h2>
+                    <p class="final-sub">
+                        Результат за несколько минут. От 99 ₽ кадр. Без
+                        студии, штатива и пробок.
+                    </p>
+                    <div class="final-btns">
+                        <button
+                            class="btn btn--primary btn--large"
+                            onclick="openChat()"
+                        >
+                            Начать съёмку 📸
+                        </button>
+                        <a
+                            href="https://t.me/neiro_whodg_bot"
+                            class="btn btn--ghost btn--large"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            <svg
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                            >
+                                <path
+                                    d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.012 9.479c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.875.742z"
+                                />
+                            </svg>
+                            Telegram бот
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-inner">
+                    <div class="footer-brand">
+                        <span class="footer-logo-dg">DG</span
+                        ><span
+                            class="logo-spring"
+                            aria-hidden="true"
+                            style="
+                                font-size: 0.85rem;
+                                margin-left: 3px;
+                                opacity: 0.8;
+                            "
+                            >🌸</span
+                        >
+                        <span class="footer-logo-text"
+                            >Neiro <span class="brand-soft">Studio</span></span
+                        >
+                        <p class="footer-subtext">
+                            Neiro
+                            <span class="brand-soft">by Darya Gioeva</span>
+                        </p>
+                    </div>
+                    <nav class="footer-nav">
+                        <a
+                            href="https://t.me/neiro_whodg_bot"
+                            target="_blank"
+                            rel="noopener"
+                            >Telegram-бот</a
+                        >
+                        <a
+                            href="https://t.me/neiro_whodg"
+                            target="_blank"
+                            rel="noopener"
+                            >Каталог идей</a
+                        >
+                        <a href="cookies.html">Политика cookie</a>
+                        <a href="privacy.html">Обработка перс. данных</a>
+                    </nav>
+                    <div class="footer-copy">
+                        © DG Neiro Studio · 2025–<span id="footerYear"
+                            >2026</span
+                        >
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- ═══════════════════════ CHAT WIDGET ═══════════════════════ -->
+        <div
+            class="chat-fab"
+            onclick="openChat()"
+            id="chatFab"
+            title="Начать съёмку"
+        >
+            <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path
+                    d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"
+                />
+                <circle cx="12" cy="13" r="4" />
+            </svg>
+            <span class="fab-label">Начать съёмку</span>
+        </div>
+
+        <div class="chat-overlay" id="chatOverlay" onclick="closeChat()"></div>
+        <div class="chat-modal" id="chatModal">
+            <div class="chat-header">
+                <div class="chat-bot-info">
+                    <div class="chat-avatar">DG</div>
+                    <div>
+                        <div class="chat-name">DG Neiro Studio</div>
+                        <div class="chat-status">
+                            <span class="pulse-dot small"></span
+                            ><span id="chatStatusLabel">онлайн</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-header-actions">
+                    <button
+                        class="chat-restart"
+                        onclick="restartChat()"
+                        aria-label="Начать новый заказ"
+                        title="Начать новый заказ"
+                    >
+                        <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <path
+                                d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"
+                            ></path>
+                        </svg>
+                    </button>
+                    <button class="chat-close" onclick="closeChat()">✕</button>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages"></div>
+
+            <div class="chat-options" id="chatOptions"></div>
+
+            <!-- Photo upload area -->
+            <div
+                class="chat-upload-area"
+                id="chatUploadArea"
+                style="display: none"
+            >
+                <label class="upload-label" id="uploadLabel">
+                    <input
+                        type="file"
+                        id="photoInput"
+                        accept="image/*"
+                        multiple
+                        style="display: none"
+                    />
+                    <span class="upload-icon">📷</span>
+                    <span class="upload-text">Нажми или перетащи 1–3 фото</span>
+                    <span class="upload-hint"
+                        >Лицо крупно, дневной свет, без очков и фильтров</span
+                    >
+                </label>
+                <div class="upload-previews" id="uploadPreviews"></div>
+                <button
+                    class="btn btn--primary btn--full upload-confirm"
+                    id="uploadConfirm"
+                    style="display: none"
+                    onclick="confirmPhotos()"
+                >
+                    Загрузить
+                </button>
+            </div>
+
+            <div class="chat-input-row">
+                <button
+                    class="chat-attach"
+                    id="chatAttachBtn"
+                    onclick="window.openAttachMenu()"
+                    aria-label="Прикрепить фото"
+                    title="Прикрепить фото"
+                >
+                    <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path
+                            d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"
+                        />
+                    </svg>
+                </button>
+                <input
+                    type="file"
+                    id="chatAttachInput"
+                    accept="image/*"
+                    multiple
+                    style="display: none"
+                    onchange="
+                        window.onAttachFiles(this.files);
+                        this.value = '';
+                    "
+                />
+                <input
+                    type="text"
+                    class="chat-input"
+                    id="chatInput"
+                    placeholder="Напиши что-нибудь..."
+                    onkeydown="if (event.key === 'Enter') sendChatMsg();"
+                />
+                <button class="chat-send" onclick="sendChatMsg()">
+                    <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                    >
+                        <line x1="22" y1="2" x2="11" y2="13" />
+                        <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <script src="main.js"></script>
+    </body>
+</html>
