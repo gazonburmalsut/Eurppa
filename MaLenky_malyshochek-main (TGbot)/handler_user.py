@@ -211,7 +211,7 @@ async def styles_keyboard() -> InlineKeyboardMarkup:
             else style.title
         )
         if style.code in COMING_SOON_STYLES:
-            label += " ⛏️"
+            label += " 🔜"
         pair.append(
             InlineKeyboardButton(text=label, callback_data=f"style:{style.code}")
         )
